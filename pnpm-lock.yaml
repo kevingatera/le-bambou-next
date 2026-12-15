@@ -19,22 +19,22 @@ importers:
         version: 6.33.0
       '@next/third-parties':
         specifier: ^16.5.1
-        version: 16.5.1(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
+        version: 16.5.1(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@t3-oss/env-nextjs':
         specifier: ^0.13.11
         version: 0.13.11(typescript@5.9.3)(zod@4.6.7)
       '@tanstack/react-query':
         specifier: ^5.108.7
-        version: 5.108.7(@types/react@18.3.33)(react@18.3.1)
+        version: 5.108.7(@types/react@19.3.4)(react@19.3.1)
       '@trpc/client':
         specifier: ^11.36.15
-        version: 11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3))(typescript@5.9.3)
+        version: 11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3))(typescript@5.9.3)
       '@trpc/react-query':
         specifier: ^11.36.15
-        version: 11.36.15(@tanstack/react-query@5.108.7(@types/react@18.3.33)(react@18.3.1))(@trpc/client@11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3))(typescript@5.9.3))(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)
+        version: 11.36.15(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))(@trpc/client@11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3))(typescript@5.9.3))(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)
       '@trpc/server':
         specifier: ^11.36.15
-        version: 11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3)
+        version: 11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)
       '@types/validator':
         specifier: ^13.15.11
         version: 13.15.11
@@ -43,13 +43,13 @@ importers:
         version: 0.45.4(@opentelemetry/api@1.9.1)(postgres@3.4.11)
       framer-motion:
         specifier: ^12.43.0
-        version: 12.43.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 12.43.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       geist:
         specifier: ^1.10.0
-        version: 1.10.0(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
+        version: 1.10.0(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       next:
         specifier: 16.5.1
-        version: 16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       nodemailer:
         specifier: ^10.6.7
         version: 10.6.7
@@ -58,16 +58,16 @@ importers:
         version: 3.4.11
       posthog-js:
         specifier: ^1.460.0
-        version: 1.460.0(@types/react@18.3.33)(react@18.3.1)
+        version: 1.460.0(@types/react@19.3.4)(react@19.3.1)
       react:
-        specifier: ^18.3.1
-        version: 18.3.1
+        specifier: ^19.3.1
+        version: 19.3.1
       react-dom:
-        specifier: ^18.3.1
-        version: 18.3.1(react@18.3.1)
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       react-masonry-css:
         specifier: ^1.0.16
-        version: 1.0.16(react@18.3.1)
+        version: 1.0.16(react@19.3.1)
       resend:
         specifier: ^6.45.0
         version: 6.45.0
@@ -91,11 +91,11 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2
       '@types/react':
-        specifier: ^18.3.33
-        version: 18.3.33
+        specifier: ^19.3.4
+        version: 19.3.4
       '@types/react-dom':
-        specifier: ^18.3.7
-        version: 18.3.7(@types/react@18.3.33)
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.4)
       drizzle-kit:
         specifier: ^0.31.11
         version: 0.31.11
@@ -1261,16 +1261,13 @@ packages:
   '@types/nodemailer@8.0.2':
     resolution: {integrity: sha512-c7M5ox8p0nEOfbJ2E9Qcmt8/QCu/VzsiAhzBiZbvky2PhKZDHpKB3sQHBM5MEZNkCfBOaS6S9//AGPRTNB7IaA==}
 
-  '@types/prop-types@15.7.15':
-    resolution: {integrity: sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==}
-
-  '@types/react-dom@18.3.7':
-    resolution: {integrity: sha512-MEe3UeoENYVFXzoXEWsvcpg6ZvlrFNlOQ7EOsvhI3CfAXwzPfO8Qwuxd40nepsYKqyyVQnTdEfv68q91yLcKrQ==}
+  '@types/react-dom@19.3.0':
+    resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
-      '@types/react': ^18.0.0
+      '@types/react': ^19.3.0
 
-  '@types/react@18.3.33':
-    resolution: {integrity: sha512-+Ytb0uX6HEePdv//VP1wwFa2HmJQRJ3avEI6afVUcnpgBDPw25+7nFJMov3sVDqBigSPz+RaPRNrAqYKeAFXDw==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
@@ -2700,10 +2697,10 @@ packages:
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
 
-  react-dom@18.3.1:
-    resolution: {integrity: sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==}
+  react-dom@19.3.1:
+    resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
     peerDependencies:
-      react: ^18.3.1
+      react: ^19.3.1
 
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
@@ -2713,8 +2710,8 @@ packages:
     peerDependencies:
       react: '>=16.0.0'
 
-  react@18.3.1:
-    resolution: {integrity: sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==}
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
   read-cache@1.0.2:
@@ -2777,8 +2774,8 @@ packages:
     resolution: {integrity: sha512-x/+Cz4YrimQxQccJf5mKEbIa1NzeCRNI5Ecl/ekmlYaampdNLPalVyIcCZNNH3MvmqBugV5TMYZXv0ljslUlaw==}
     engines: {node: '>= 0.4'}
 
-  scheduler@0.23.2:
-    resolution: {integrity: sha512-UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ==}
+  scheduler@0.28.0:
+    resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
   semver@6.3.2:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
@@ -3866,10 +3863,10 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.5.1':
     optional: true
 
-  '@next/third-parties@16.5.1(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)':
+  '@next/third-parties@16.5.1(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
-      next: 16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react: 18.3.1
+      next: 16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
       third-party-capital: 1.0.20
 
   '@nodelib/fs.scandir@2.1.5':
@@ -3958,31 +3955,31 @@ snapshots:
 
   '@tanstack/query-core@5.108.7': {}
 
-  '@tanstack/react-query@5.108.7(@types/react@18.3.33)(react@18.3.1)':
+  '@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1)':
     dependencies:
       '@tanstack/query-core': 5.108.7
-      react: 18.3.1
+      react: 19.3.1
     optionalDependencies:
-      '@types/react': 18.3.33
+      '@types/react': 19.3.4
 
-  '@trpc/client@11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3))(typescript@5.9.3)':
+  '@trpc/client@11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
-      '@trpc/server': 11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3)
+      '@trpc/server': 11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)
       typescript: 5.9.3
 
-  '@trpc/react-query@11.36.15(@tanstack/react-query@5.108.7(@types/react@18.3.33)(react@18.3.1))(@trpc/client@11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3))(typescript@5.9.3))(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3))(react@18.3.1)(typescript@5.9.3)':
+  '@trpc/react-query@11.36.15(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))(@trpc/client@11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3))(typescript@5.9.3))(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)':
     dependencies:
-      '@tanstack/react-query': 5.108.7(@types/react@18.3.33)(react@18.3.1)
-      '@trpc/client': 11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3))(typescript@5.9.3)
-      '@trpc/server': 11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3)
-      react: 18.3.1
+      '@tanstack/react-query': 5.108.7(@types/react@19.3.4)(react@19.3.1)
+      '@trpc/client': 11.36.15(@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3))(typescript@5.9.3)
+      '@trpc/server': 11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)
+      react: 19.3.1
       typescript: 5.9.3
 
-  '@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(typescript@5.9.3)':
+  '@trpc/server@11.36.15(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)':
     dependencies:
       typescript: 5.9.3
     optionalDependencies:
-      next: 16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      next: 16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   '@types/estree@1.0.11': {}
 
@@ -3998,15 +3995,12 @@ snapshots:
     dependencies:
       '@types/node': 25.9.12
 
-  '@types/prop-types@15.7.15': {}
-
-  '@types/react-dom@18.3.7(@types/react@18.3.33)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 18.3.33
+      '@types/react': 19.3.4
 
-  '@types/react@18.3.33':
+  '@types/react@19.3.4':
     dependencies:
-      '@types/prop-types': 15.7.15
       csstype: 3.2.4
 
   '@types/trusted-types@2.0.7':
@@ -4929,14 +4923,14 @@ snapshots:
     dependencies:
       is-callable: 1.2.7
 
-  framer-motion@12.43.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  framer-motion@12.43.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       motion-dom: 12.43.0
       motion-utils: 12.39.0
       tslib: 2.9.1
     optionalDependencies:
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   fsevents@2.3.3:
     optional: true
@@ -4957,9 +4951,9 @@ snapshots:
 
   functions-have-names@1.2.3: {}
 
-  geist@1.10.0(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)):
+  geist@1.10.0(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
     optionalDependencies:
-      next: 16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      next: 16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   generator-function@2.0.1: {}
 
@@ -5292,7 +5286,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.1
       '@next/safe-image-optimization': 0.0.5
@@ -5300,9 +5294,9 @@ snapshots:
       baseline-browser-mapping: 2.11.44
       caniuse-lite: 1.0.30001833
       postcss: 8.5.35
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-      styled-jsx: 5.1.6(@babel/core@7.29.19)(react@18.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      styled-jsx: 5.1.6(@babel/core@7.29.19)(react@19.3.1)
     optionalDependencies:
       '@next/swc-darwin-arm64': 16.5.1
       '@next/swc-darwin-x64': 16.5.1
@@ -5463,7 +5457,7 @@ snapshots:
 
   postgres@3.4.11: {}
 
-  posthog-js@1.460.0(@types/react@18.3.33)(react@18.3.1):
+  posthog-js@1.460.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       '@posthog/browser-common': 0.16.6
       '@posthog/core': 1.73.3
@@ -5476,8 +5470,8 @@ snapshots:
       web-vitals: 6.2.3
       web-vitals-soft-navs: web-vitals@6.2.1
     optionalDependencies:
-      '@types/react': 18.3.33
-      react: 18.3.1
+      '@types/react': 19.3.4
+      react: 19.3.1
     transitivePeerDependencies:
       - preact-render-to-string
 
@@ -5503,21 +5497,18 @@ snapshots:
 
   queue-microtask@1.2.3: {}
 
-  react-dom@18.3.1(react@18.3.1):
+  react-dom@19.3.1(react@19.3.1):
     dependencies:
-      loose-envify: 1.4.0
-      react: 18.3.1
-      scheduler: 0.23.2
+      react: 19.3.1
+      scheduler: 0.28.0
 
   react-is@16.13.1: {}
 
-  react-masonry-css@1.0.16(react@18.3.1):
+  react-masonry-css@1.0.16(react@19.3.1):
     dependencies:
-      react: 18.3.1
+      react: 19.3.1
 
-  react@18.3.1:
-    dependencies:
-      loose-envify: 1.4.0
+  react@19.3.1: {}
 
   read-cache@1.0.2: {}
 
@@ -5595,9 +5586,7 @@ snapshots:
       es-errors: 1.3.0
       is-regex: 1.2.1
 
-  scheduler@0.23.2:
-    dependencies:
-      loose-envify: 1.4.0
+  scheduler@0.28.0: {}
 
   semver@6.3.2: {}
 
@@ -5770,10 +5759,10 @@ snapshots:
 
   strip-json-comments@3.1.1: {}
 
-  styled-jsx@5.1.6(@babel/core@7.29.19)(react@18.3.1):
+  styled-jsx@5.1.6(@babel/core@7.29.19)(react@19.3.1):
     dependencies:
       client-only: 0.0.1
-      react: 18.3.1
+      react: 19.3.1
     optionalDependencies:
       '@babel/core': 7.29.19
 
