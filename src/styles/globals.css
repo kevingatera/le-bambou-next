@@ -5,10 +5,68 @@
 
 @custom-variant christmas (html[data-season="christmas"] &);
 
+/* Tailwind 4 space utilities use :where(), which has zero specificity, so
+   normalize's element-level margin reset would erase their margins on form
+   element children (the room board-type select lost its space-y-2 gap).
+   Re-assert those margins at class specificity, with the same values. */
+@layer utilities {
+  .space-y-0\.5 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 0.5);
+  }
+  .space-y-1 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 1);
+  }
+  .space-y-2 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 2);
+  }
+  .space-y-3 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 3);
+  }
+  .space-y-4 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 4);
+  }
+  .space-y-6 > :not(:last-child) {
+    margin-block-end: calc(var(--spacing) * 6);
+  }
+  .space-x-2 > :not(:last-child) {
+    margin-inline-end: calc(var(--spacing) * 2);
+  }
+  .space-x-4 > :not(:last-child) {
+    margin-inline-end: calc(var(--spacing) * 4);
+  }
+  @media (min-width: 48rem) {
+    .md\:space-x-4 > :not(:last-child) {
+      margin-inline-end: calc(var(--spacing) * 4);
+    }
+    .md\:space-y-0 > :not(:last-child) {
+      margin-block-end: 0;
+    }
+  }
+}
+
 @theme {
   --font-sans: "Varela Round", ui-sans-system, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --color-button: #566c6a;
+  /* Pin the palette shades this site uses to their Tailwind 3 hex values.
+     Tailwind 4's oklch palette renders to different RGB values (for example
+     red-600 becomes rgb(231, 0, 11) instead of #dc2626). */
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-800: #1e40af;
+  --color-gray-50: #f9fafb;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-900: #111827;
+  --color-green-100: #dcfce7;
+  --color-green-600: #16a34a;
+  --color-red-100: #fee2e2;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
   --animate-bounce-slow: bounce 3s infinite;
   --animate-bounce-subtle: bounce-subtle 2.5s infinite;
   --animate-strand-light: strand-light 0.9s ease-out both;
@@ -61,9 +119,17 @@
     color: var(--color-gray-400);
   }
 
+  /* Tailwind 4 preflight makes form fields transparent. Restore each
+     element's own user-agent background (white inputs, gray selects). */
   input,
   select,
   textarea {
-    background-color: #fff;
+    background-color: revert;
+  }
+
+  /* Tailwind 4 preflight zeroes the date editor wrapper padding, which
+     shrinks date inputs by 2px in Chromium. Restore the user-agent value. */
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: revert;
   }
 }

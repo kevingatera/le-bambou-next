@@ -791,7 +791,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               currentStep={currentStep}
               onStepClick={handleStepClick}
             />
-            <form onSubmit={handleSubmit} className="ph-no-capture space-y-4">
+            <form onSubmit={handleSubmit} className="ph-no-capture">
               {renderStepContent()}
             </form>
             {submitStatus === "error" && (
@@ -836,7 +836,7 @@ const Breadcrumbs: React.FC<
           const isCurrent = step === currentStep;
           return (
             <React.Fragment key={step}>
-              {index > 0 && <span className="text-gray-300 mx-2">/</span>}
+              {index > 0 && <span className="text-gray-300">/</span>}
               <li
                 ref={isCurrent ? currentStepRef : null}
                 className={`
@@ -1057,7 +1057,7 @@ const RoomSelectionForm: React.FC<{
         {roomSelections.map((room, index) => (
           <div
             key={`${room.type}-${index}`}
-            className="flex flex-wrap items-center justify-between space-x-2 p-4 bg-gray-50 rounded-md"
+            className="flex flex-wrap items-center justify-between p-4 bg-gray-50 rounded-md"
           >
             {/* Conditionally render text/button or select dropdown */}
             <div className="mb-2 md:mb-0 md:mr-2 min-w-[180px]">
@@ -1092,7 +1092,7 @@ const RoomSelectionForm: React.FC<{
               )}
             </div>
 
-            <div className="shrink-0 space-y-2">
+            <div className="ml-2 shrink-0 space-y-2">
               <select
                 value={room.boardType}
                 onChange={(e) =>
