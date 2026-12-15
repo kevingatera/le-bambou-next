@@ -13,7 +13,9 @@ const config = {
   images: {
     deviceSizes: [480, 640, 768, 1024, 1280, 1536],
     imageSizes: [16, 32, 48, 64, 96, 160, 240, 360],
-    formats: ["image/avif", "image/webp"],
+    // No AVIF: encoding it on demand needed more than the 512MB Fly machine and got it
+    // OOM-killed on 2026-12-15. scripts/check-image-burst.mjs guards this in CI.
+    formats: ["image/webp"],
     // Next 16 only allows q=75 by default; the about banner asks for 90.
     qualities: [75, 90],
     minimumCacheTTL: 31536000,

@@ -36,6 +36,9 @@ ENV NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN="phc_p9Hm2JojFufVvA9c4iDbhukuoxCr5X6UuFxbN
 ENV NEXT_PUBLIC_POSTHOG_HOST="https://e.lebambougorillalodge.com"
 ENV NEXT_PUBLIC_POSTHOG_UI_HOST="https://us.posthog.com"
 ENV PORT=3000
+# glibc gives each thread its own malloc arena, so sharp's image threads held about
+# 400MB of the 512MB machine; two arenas keep a burst of resizes near 240MB.
+ENV MALLOC_ARENA_MAX=2
 
 WORKDIR /app
 

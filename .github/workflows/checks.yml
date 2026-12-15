@@ -43,3 +43,12 @@ jobs:
           node scripts/check-page-width.mjs http://localhost:3000
         env:
           SKIP_ENV_VALIDATION: 1
+
+      - name: Image burst on a Fly-sized container
+        run: |
+          memory=$(sed -n 's/^ *memory = "\(.*\)"/\1/p' fly.toml)
+          docker build -t le-bambou-next .
+          docker run -d --name site --memory=$memory --memory-swap=$memory --cpus=1 \
+            -e SKIP_ENV_VALIDATION=1 -p 3001:3000 le-bambou-next
+          for attempt in $(seq 60); do curl -sf -o /dev/null http://localhost:3001/hotel-policies && break; sleep 1; done
+          node scripts/check-image-burst.mjs http://localhost:3001
