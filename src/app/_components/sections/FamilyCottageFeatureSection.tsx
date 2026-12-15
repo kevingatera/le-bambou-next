@@ -22,7 +22,7 @@ export const FamilyCottageFeatureSection = () => {
       <div className="mx-auto max-w-[82rem]">
         <div className="grid items-center gap-8 rounded-[28px] bg-[#dfe5e4] px-5 py-5 shadow-[0_1px_0_rgba(255,255,255,0.55)_inset] sm:gap-10 sm:px-6 sm:py-6 lg:grid-cols-[1.32fr_0.92fr]">
           <div className="space-y-7">
-            <div className="inline-flex self-start rounded-full bg-[#748963] px-4 py-2 text-[13px] font-medium uppercase tracking-[0.24em] text-[#f3f7f6] shadow-sm">
+            <div className="inline-flex self-start rounded-full bg-[#748963] px-4 py-2 text-[13px] font-medium uppercase tracking-[0.24em] text-[#f3f7f6] shadow-xs">
               New cottage
             </div>
             <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,0.94fr)_232px]">

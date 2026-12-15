@@ -110,7 +110,7 @@ export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({
           style={{ minWidth: '3rem' }}
         >
           <div className="flex items-center justify-center">
-            <span className="z-10 h-5 w-5 flex-shrink-0 md:h-6 md:w-6">
+            <span className="z-10 h-5 w-5 shrink-0 md:h-6 md:w-6">
               <WhatsAppIcon />
             </span>
             <motion.span

@@ -200,7 +200,7 @@ const Modal = ({
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-black/85 p-2 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[70] bg-black/85 p-2 backdrop-blur-xs sm:p-6"
       onClick={onClose}
     >
       <motion.div
@@ -231,7 +231,7 @@ const Modal = ({
           )}
           <button
             onClick={onPrev}
-            className="absolute left-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-gray-900/65 p-3 text-white backdrop-blur transition hover:bg-gray-900/80 sm:block"
+            className="absolute left-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-gray-900/65 p-3 text-white backdrop-blur-sm transition hover:bg-gray-900/80 sm:block"
             aria-label="Previous image"
           >
             <DropdownArrow className="h-6 w-6" direction="left" />
@@ -246,7 +246,7 @@ const Modal = ({
           />
           <button
             onClick={onNext}
-            className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-gray-900/65 p-3 text-white backdrop-blur transition hover:bg-gray-900/80 sm:block"
+            className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-gray-900/65 p-3 text-white backdrop-blur-sm transition hover:bg-gray-900/80 sm:block"
             aria-label="Next image"
           >
             <DropdownArrow className="h-6 w-6" direction="right" />

@@ -77,7 +77,7 @@ export const EventAnnouncementSection = ({
 
                 <div className="space-y-6">
                   <div className="flex items-start">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
                       <svg
                         className="h-6 w-6 text-[#4a6358]"
                         fill="none"
@@ -105,7 +105,7 @@ export const EventAnnouncementSection = ({
                   </div>
 
                   <div className="flex items-start">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
                       <svg
                         className="h-6 w-6 text-[#4a6358]"
                         fill="none"
@@ -135,7 +135,7 @@ export const EventAnnouncementSection = ({
                   </div>
 
                   <div className="flex items-start">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
                       <svg
                         className="h-6 w-6 text-[#4a6358]"
                         fill="none"
@@ -202,7 +202,7 @@ export const EventAnnouncementSection = ({
                     className="object-cover object-left"
                   />
                 </picture>
-                <div className="absolute inset-0 bg-gradient-to-l from-[#0d2117]/90 via-[#163022]/45 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-l from-[#0d2117]/90 via-[#163022]/45 to-transparent" />
                 <div className="relative z-10 flex min-h-[24rem] items-center justify-end p-8 text-right text-white md:p-10">
                   <div className="max-w-xs md:max-w-[13rem]">
                     <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#dce8df]">

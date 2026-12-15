@@ -240,7 +240,7 @@ export const InteractiveLightboxImage = ({
         draggable={false}
       />
       <div className="pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 sm:bottom-4">
-        <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-black/55 px-2 py-2 text-white backdrop-blur">
+        <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-black/55 px-2 py-2 text-white backdrop-blur-sm">
           <button
             type="button"
             onClick={() => zoomBy(-ZOOM_STEP)}

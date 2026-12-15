@@ -328,7 +328,7 @@ export const NavigationBar = () => {
 
         {/* Mobile Hamburger Menu */}
         <button
-          className="md:hidden text-gray-700 focus:outline-none px-4"
+          className="md:hidden text-gray-700 focus:outline-hidden px-4"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           <svg
@@ -380,7 +380,7 @@ export const NavigationBar = () => {
             </Link>
             {/* Close Button */}
             <button
-              className="text-gray-700 focus:outline-none"
+              className="text-gray-700 focus:outline-hidden"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <svg
@@ -400,12 +400,12 @@ export const NavigationBar = () => {
             </button>
           </div>
           {/* Mobile Menu Items */}
-          <nav className="flex flex-col flex-grow">
-            <div className="py-5 px-3 space-y-6 flex-grow">
+          <nav className="flex flex-col grow">
+            <div className="py-5 px-3 space-y-6 grow">
               {/* Stay Dropdown */}
               <div>
                 <button
-                  className={`flex items-center justify-between w-full text-left text-gray-700 text-lg focus:outline-none ${isActive("/stay")
+                  className={`flex items-center justify-between w-full text-left text-gray-700 text-lg focus:outline-hidden ${isActive("/stay")
                     ? "text-[#2c2c2c] font-bold"
                     : "text-[#2c2c2c]"
                     }`}
@@ -466,7 +466,7 @@ export const NavigationBar = () => {
               {/* Explore Dropdown */}
               <div>
                 <button
-                  className={`flex items-center justify-between w-full text-left text-gray-700 text-lg focus:outline-none ${isActive("/explore")
+                  className={`flex items-center justify-between w-full text-left text-gray-700 text-lg focus:outline-hidden ${isActive("/explore")
                     ? "text-[#2c2c2c] font-bold"
                     : "text-[#2c2c2c]"
                     }`}
@@ -534,7 +534,7 @@ export const NavigationBar = () => {
               {/* Book Now Button */}
               <CustomLink
                 href="/stay#Rooms"
-                className="navbarbutton w-full text-center py-2 bg-button text-white rounded block"
+                className="navbarbutton w-full text-center py-2 bg-button text-white rounded-sm block"
               >
                 Book Now
               </CustomLink>
