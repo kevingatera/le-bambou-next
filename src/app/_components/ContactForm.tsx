@@ -62,7 +62,7 @@ export const ContactForm = () => {
             name="Contact-05-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-4  focus:ring-[rgba(16,24,40,.05)]"
+            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-4  focus:ring-[rgba(16,24,40,.05)]"
             maxLength={256}
             placeholder="Your name"
             required
@@ -78,7 +78,7 @@ export const ContactForm = () => {
             name="Contact-05-email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-4  focus:ring-[rgba(16,24,40,.05)]"
+            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-4  focus:ring-[rgba(16,24,40,.05)]"
             maxLength={256}
             placeholder="you@company.com"
             required
@@ -96,7 +96,7 @@ export const ContactForm = () => {
             name="Contact-05-message"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-4  focus:ring-[rgba(16,24,40,.05)] h-32"
+            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-4  focus:ring-[rgba(16,24,40,.05)] h-32"
             maxLength={5000}
             placeholder="Type your message..."
             required

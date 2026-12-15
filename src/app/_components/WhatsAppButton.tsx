@@ -22,7 +22,7 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`WhatsAppButton flex items-center justify-center gap-2 bg-[#25D366] text-white py-2 px-4 rounded hover:bg-[#1aa350] transition-colors ${className}`}
+      className={`WhatsAppButton flex items-center justify-center gap-2 bg-[#25D366] text-white py-2 px-4 rounded-sm hover:bg-[#1aa350] transition-colors ${className}`}
       aria-label="Chat on WhatsApp"
       onClick={() =>
         captureAnalyticsEvent("whatsapp_click", {

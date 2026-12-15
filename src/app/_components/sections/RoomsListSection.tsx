@@ -91,7 +91,7 @@ const Modal = ({
 
     return (
         <div
-            className="fixed inset-0 z-[70] bg-black/85 p-2 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-70 bg-black/85 p-2 backdrop-blur-xs sm:p-6"
             onClick={onClose}
         >
             <motion.div
@@ -110,7 +110,7 @@ const Modal = ({
                     </div>
                     <button
                         onClick={onClose}
-                        className="rounded-full bg-white/12 px-3 py-2 text-sm font-medium text-white transition hover:bg-white/20"
+                        className="rounded-full px-3 py-2 text-sm font-medium text-white transition hover:bg-white/20"
                         aria-label={`Close ${roomTitle} image viewer`}
                     >
                         Close
@@ -124,7 +124,7 @@ const Modal = ({
                     )}
                     <button
                         onClick={onPrev}
-                        className="absolute left-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-gray-900/65 p-3 text-white backdrop-blur transition hover:bg-gray-900/80 sm:block"
+                        className="absolute left-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-gray-900/65 p-3 text-white backdrop-blur-sm transition hover:bg-gray-900/80 sm:block"
                         aria-label={`Previous ${roomTitle} image`}
                     >
                         <DropdownArrow className="h-6 w-6" direction="left" />
@@ -139,7 +139,7 @@ const Modal = ({
                     />
                     <button
                         onClick={onNext}
-                        className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-gray-900/65 p-3 text-white backdrop-blur transition hover:bg-gray-900/80 sm:block"
+                        className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 rounded-full bg-gray-900/65 p-3 text-white backdrop-blur-sm transition hover:bg-gray-900/80 sm:block"
                         aria-label={`Next ${roomTitle} image`}
                     >
                         <DropdownArrow className="h-6 w-6" direction="right" />
@@ -148,7 +148,7 @@ const Modal = ({
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:hidden">
                     <button
                         onClick={onPrev}
-                        className="flex items-center justify-center gap-2 rounded-full bg-white/12 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/20"
+                        className="flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-white transition hover:bg-white/20"
                         aria-label={`Previous ${roomTitle} image`}
                     >
                         <DropdownArrow className="h-5 w-5" direction="left" />
@@ -156,7 +156,7 @@ const Modal = ({
                     </button>
                     <button
                         onClick={onNext}
-                        className="flex items-center justify-center gap-2 rounded-full bg-white/12 px-4 py-3 text-sm font-medium text-white transition hover:bg-white/20"
+                        className="flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-white transition hover:bg-white/20"
                         aria-label={`Next ${roomTitle} image`}
                     >
                         Next
@@ -227,14 +227,14 @@ const RoomImageCarousel = ({ images, roomTitle, isPriority = false }: {
                 <>
                     <button
                         onClick={prevImage}
-                        className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
                         aria-label={`Previous ${roomTitle} image`}
                     >
                         <DropdownArrow className="w-4 h-4" direction="left" />
                     </button>
                     <button
                         onClick={nextImage}
-                        className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
                         aria-label={`Next ${roomTitle} image`}
                     >
                         <DropdownArrow className="w-4 h-4" direction="right" />
@@ -334,7 +334,7 @@ export const RoomsListSection = () => {
                     ) => (
                         <div
                             key={room.type}
-                            className="room-wrapped-card spaced !w-full max-md:!flex-col max-md:gap-4"
+                            className="room-wrapped-card spaced w-full! max-md:flex-col! max-md:gap-4"
                         >
                             <RoomImageCarousel
                                 images={room.images}
@@ -360,7 +360,7 @@ export const RoomsListSection = () => {
                                                     .fullBoard}
                                             </b>
                                             <InfoCircle className="inline-block w-4 h-4 ml-1 text-gray-500 align-middle" />
-                                            <span className="absolute bottom-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-black text-white text-sm p-2 rounded w-48">
+                                            <span className="absolute bottom-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-black text-white text-sm p-2 rounded-sm w-48">
                                                 {BoardTypeInfo.fullBoard}
                                             </span>
                                         </div>
@@ -372,7 +372,7 @@ export const RoomsListSection = () => {
                                                     .halfBoard}
                                             </b>
                                             <InfoCircle className="inline-block w-4 h-4 ml-1 text-gray-500 align-middle" />
-                                            <span className="absolute bottom-full left-1/2 z-10 hidden w-72 -translate-x-1/2 rounded bg-black p-2 text-sm text-white group-hover:block sm:w-96">
+                                            <span className="absolute bottom-full left-1/2 z-10 hidden w-72 -translate-x-1/2 rounded-sm bg-black p-2 text-sm text-white group-hover:block sm:w-96">
                                                 {BoardTypeInfo.halfBoard}
                                             </span>
                                         </div>
@@ -384,7 +384,7 @@ export const RoomsListSection = () => {
                                                     .bedAndBreakfast}
                                             </b>
                                             <InfoCircle className="inline-block w-4 h-4 ml-1 text-gray-500 align-middle" />
-                                            <span className="absolute bottom-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-black text-white text-sm p-2 rounded w-48">
+                                            <span className="absolute bottom-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-black text-white text-sm p-2 rounded-sm w-48">
                                                 {BoardTypeInfo.bedAndBreakfast}
                                             </span>
                                         </div>
@@ -403,11 +403,11 @@ export const RoomsListSection = () => {
             </div>
             {isBookingModalOpen && (
                 <div
-                    className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+                    className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
                     onClick={closeBookingModal}
                 >
                     <div
-                        className="bg-[#d7dfde] p-6 rounded-lg max-w-3xl w-full max-h-[100dvh] md:max-h-[95dvh] overflow-y-auto"
+                        className="bg-[#d7dfde] p-6 rounded-lg max-w-3xl w-full max-h-dvh md:max-h-[95dvh] overflow-y-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button

@@ -37,7 +37,7 @@ export default async function Home() {
 
   return (
     <HydrateClient>
-      <main className="flex min-h-screen flex-grow flex-col">
+      <main className="flex min-h-screen grow flex-col">
         <HeroSection kwitaIzinaYear={kwitaIzina?.year} />
         <BookingCallToActionWithReservationSection />
         <HotelDescriptionSection />

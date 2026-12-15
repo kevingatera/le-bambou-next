@@ -29,7 +29,7 @@ export const CommunitySection = async () => {
       <div className="px-0 sm:px-4 md:px-8 lg:px-16">
         <div className="">
           <h2 className="text-2xl md:text-3xl lg:text-4xl py-4">
-            <strong id="Kinigi-journey" className="font-[400]">
+            <strong id="Kinigi-journey" className="font-normal">
               Journey into Kinigi: A Tapestry of Adventure, Nature, and Culture
               in Rwanda&apos;s Enchanting Landscapes
             </strong>
@@ -39,7 +39,7 @@ export const CommunitySection = async () => {
           </div>
           <div className="small-space"></div>
         </div>
-        <div className="w-auto flex-[0_auto]">
+        <div className="w-auto flex-initial">
           <div className="w-layout-grid grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             <div className="bg-[#b9c5c4] rounded-lg flex flex-col justify-start overflow-hidden">
               <div className="w-full h-48 md:h-56 lg:h-64 flex justify-center items-start overflow-hidden">
@@ -58,9 +58,9 @@ export const CommunitySection = async () => {
                   placeholder="blur"
                 />
               </div>
-              <div className="flex flex-col justify-center pt-6 pb-6 px-[2rem] gap-[1.2em]">
+              <div className="flex flex-col justify-center pt-6 pb-6 px-8 gap-[1.2em]">
                 <h3 className="text-[#2c2c2c] mt-0 mb-0 font-sans text-[1.6em] font-normal">
-                  <strong className="font-[Arial, Helvetica Neue, Helvetica, sans-serif] font-[400]">
+                  <strong className="font-[Arial, Helvetica Neue, Helvetica, sans-serif] font-normal">
                     Gorilla Guardians Village<br />‍
                   </strong>
                 </h3>
@@ -83,9 +83,9 @@ export const CommunitySection = async () => {
                   placeholder="blur"
                 />
               </div>
-              <div className="flex flex-col justify-center pt-6 pb-6 px-[2rem] gap-[1.2em]">
+              <div className="flex flex-col justify-center pt-6 pb-6 px-8 gap-[1.2em]">
                 <h3 className="text-[#2c2c2c] mt-0 mb-0 font-sans text-[1.6em] font-normal">
-                  <strong className="font-[Arial, Helvetica Neue, Helvetica, sans-serif] font-[400]">
+                  <strong className="font-[Arial, Helvetica Neue, Helvetica, sans-serif] font-normal">
                     Cultural Performances<br />‍
                   </strong>
                 </h3>
@@ -108,9 +108,9 @@ export const CommunitySection = async () => {
                   placeholder="blur"
                 />
               </div>
-              <div className="flex flex-col justify-center pt-6 pb-[45px] px-[2rem] gap-[1.2em]">
+              <div className="flex flex-col justify-center pt-6 pb-[45px] px-8 gap-[1.2em]">
                 <h3 className="text-[#2c2c2c] mt-0 mb-0 text-[1.6em] leading-[1.2]">
-                  <strong className="font-[Arial, Helvetica Neue, Helvetica,  sans-serif] font-[400]">
+                  <strong className="font-[Arial, Helvetica Neue, Helvetica,  sans-serif] font-normal">
                     Traditional Drumming
                   </strong>
                 </h3>

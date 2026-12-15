@@ -30,7 +30,7 @@ export const AboutUsBannerSection = async () => {
             <div className="absolute inset-0 bg-[#2a3332] opacity-20 pointer-events-none 
                 before:absolute before:inset-0 
                 before:bg-[radial-gradient(rgba(86,108,106,0.1)_1px,transparent_1px)] 
-                before:bg-[length:16px_16px] 
+                before:bg-size-[16px_16px] 
                 before:opacity-50">
             </div>
             <div className="relative z-10 mx-auto w-full max-w-[calc(100vw-2rem)] px-2 pb-16 sm:max-w-[calc(100vw-4rem)] sm:px-0 sm:pb-20">

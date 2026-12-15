@@ -77,7 +77,7 @@ export const EventAnnouncementSection = ({
 
                 <div className="space-y-6">
                   <div className="flex items-start">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
                       <svg
                         className="h-6 w-6 text-[#4a6358]"
                         fill="none"
@@ -105,7 +105,7 @@ export const EventAnnouncementSection = ({
                   </div>
 
                   <div className="flex items-start">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
                       <svg
                         className="h-6 w-6 text-[#4a6358]"
                         fill="none"
@@ -135,7 +135,7 @@ export const EventAnnouncementSection = ({
                   </div>
 
                   <div className="flex items-start">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8ede9]">
                       <svg
                         className="h-6 w-6 text-[#4a6358]"
                         fill="none"
@@ -173,7 +173,7 @@ export const EventAnnouncementSection = ({
                 <div className="mt-8 space-y-4">
                   <Link
                     href="/contact"
-                    className="block w-full rounded-lg bg-[#566c6a] px-6 py-4 text-center font-semibold text-white transition duration-200 hover:bg-[#445452]"
+                    className="block w-full rounded-lg bg-button px-6 py-4 text-center font-semibold text-white transition duration-200 hover:bg-[#445452]"
                   >
                     Reserve Your Spot Now
                   </Link>
@@ -188,7 +188,7 @@ export const EventAnnouncementSection = ({
                 </div>
               </div>
 
-              <div className="relative min-h-[24rem] overflow-hidden md:min-h-0 md:w-1/2">
+              <div className="relative min-h-96 overflow-hidden md:min-h-0 md:w-1/2">
                 <picture className="absolute inset-0 block">
                   <source
                     media="(max-width: 767px)"
@@ -202,13 +202,13 @@ export const EventAnnouncementSection = ({
                     className="object-cover object-left"
                   />
                 </picture>
-                <div className="absolute inset-0 bg-gradient-to-l from-[#0d2117]/90 via-[#163022]/45 to-transparent" />
-                <div className="relative z-10 flex min-h-[24rem] items-center justify-end p-8 text-right text-white md:p-10">
-                  <div className="max-w-xs md:max-w-[13rem]">
+                <div className="absolute inset-0 bg-linear-to-l/srgb from-[#0d2117]/90 via-[#163022]/45 to-transparent" />
+                <div className="relative z-10 flex min-h-96 items-center justify-end p-8 text-right text-white md:p-10">
+                  <div className="max-w-xs md:max-w-52">
                     <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#dce8df]">
                       Save the date
                     </p>
-                    <p className="mt-3 text-3xl font-bold leading-tight md:text-2xl">
+                    <p className="mt-3 text-3xl font-bold leading-tight md:text-2xl md:leading-8">
                       Gorilla Naming Ceremony
                     </p>
                     <p className="mt-4 text-lg text-[#edf5ef]">
