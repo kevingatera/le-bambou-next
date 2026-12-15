@@ -202,8 +202,8 @@ export const EventAnnouncementSection = ({
                     className="object-cover object-left"
                   />
                 </picture>
-                <div className="absolute inset-0 bg-linear-to-l/srgb from-[#0d2117]/90 via-[#163022]/45 to-transparent" />
-                <div className="relative z-10 flex min-h-96 items-center justify-end p-8 text-right text-white md:p-10">
+                <div className="absolute inset-0 bg-linear-to-t/srgb from-[#0d2117]/95 via-[#0d2117]/35 to-transparent" />
+                <div className="relative z-10 flex h-full min-h-96 items-end justify-start p-8 text-left text-white md:p-10">
                   <div className="max-w-xs md:max-w-52">
                     <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#dce8df]">
                       Save the date
@@ -229,28 +229,6 @@ export const EventAnnouncementSection = ({
               naming children in the presence of family and friends, adapted to
               honor precious mountain gorillas and conservation heroes.
             </p>
-          </div>
-
-          {/* Conservation Stats Banner */}
-          <div className="mb-8 mt-8 grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl bg-[#b2b9b8] p-2 text-center text-[#2c2c2c]">
-              <h4 className="mb-1 text-xl font-bold">{year}</h4>
-              <p className="text-sm opacity-90">Annual celebration</p>
-            </div>
-            <div className="rounded-xl bg-[#b2b9b8] p-2 text-center text-[#2c2c2c]">
-              <h4 className="mb-1 text-xl font-bold">
-                {details.babiesNamed ?? "TBA"}
-              </h4>
-              <p className="text-sm opacity-90">Gorillas to be named</p>
-            </div>
-            <div className="rounded-xl bg-[#b2b9b8] p-2 text-center text-[#2c2c2c]">
-              <h4 className="text-md mb-1 font-bold">
-                {details.theme ?? "Conservation"}
-              </h4>
-              <p className="text-sm opacity-90">
-                Protecting Rwanda&apos;s mountain gorillas
-              </p>
-            </div>
           </div>
         </div>
       </div>

@@ -761,15 +761,23 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     }
   };
 
+  const isPage = mode === "page";
+  const sectionClassName = isPage
+    ? "px-4 pt-6 pb-0 sm:px-6 md:px-8 md:pt-8 lg:pt-10"
+    : "mx-auto max-w-[calc(100vw-2rem)] md:max-w-[calc(100vw-4rem)]";
+  const containerClassName = isPage
+    ? "container mx-auto max-w-7xl px-4 pb-6 sm:px-4 md:px-8 md:pb-8 lg:px-16"
+    : "container mx-auto max-w-7xl px-4 py-2 sm:px-4 md:px-8 lg:px-16";
+  const formClassName = isPage
+    ? "ph-no-capture space-y-6"
+    : "ph-no-capture space-y-4";
+
   return (
     <section
       id="booking-section"
-      className={`${mode === "modal"
-        ? "mx-auto max-w-[calc(100vw-2rem)] md:max-w-[calc(100vw-4rem)]"
-        : ""
-        }`}
+      className={sectionClassName}
     >
-      <div className="container mx-auto max-w-7xl px-4 py-2 sm:px-4 md:px-8 lg:px-16">
+      <div className={containerClassName}>
         {submitStatus === "success" ? (
           <BookingSuccessOverlay onDismiss={() => {
             setSubmitStatus("idle");
@@ -791,7 +799,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               currentStep={currentStep}
               onStepClick={handleStepClick}
             />
-            <form onSubmit={handleSubmit} className="ph-no-capture space-y-4">
+            <form onSubmit={handleSubmit} className={formClassName}>
               {renderStepContent()}
             </form>
             {submitStatus === "error" && (
