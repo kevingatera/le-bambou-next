@@ -14,6 +14,8 @@ const config = {
     deviceSizes: [480, 640, 768, 1024, 1280, 1536],
     imageSizes: [16, 32, 48, 64, 96, 160, 240, 360],
     formats: ["image/avif", "image/webp"],
+    // Next 16 only allows q=75 by default; the about banner asks for 90.
+    qualities: [75, 90],
     minimumCacheTTL: 31536000,
     remotePatterns: [
       { protocol: 'https', hostname: '**.vercel-storage.com' },

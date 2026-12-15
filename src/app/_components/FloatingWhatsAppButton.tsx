@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import type React from "react";
+import { useEffect, useState, useRef } from "react";
 import { WhatsAppIcon } from "./icons/social/WhatsAppIcon";
 import { motion, AnimatePresence } from "framer-motion";
 import { captureAnalyticsEvent } from "./analytics/posthogEvents";

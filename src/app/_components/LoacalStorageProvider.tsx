@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import type React from "react";
+import { useEffect, useState } from "react";
 import { getStoredBookingData } from "~/app/_utils/localStorage";
 
 export const LocalStorageProvider: React.FC<{ children: React.ReactNode }> = (

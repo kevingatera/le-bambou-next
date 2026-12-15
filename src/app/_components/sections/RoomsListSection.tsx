@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import React, { useCallback, useEffect, useState } from "react";
+import type React from "react";
+import { useCallback, useEffect, useState } from "react";
 import { BookingSection } from "./BookingSection";
 import { standardRoomShowcases } from "~/app/_data/roomShowcase";
 import { withGalleryBaseUrl } from "~/app/_utils/galleryImages";
