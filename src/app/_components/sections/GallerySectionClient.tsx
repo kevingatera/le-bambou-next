@@ -605,10 +605,15 @@ const GalleryGrid = ({
     return () => observer.disconnect();
   }, []);
 
+  // Until the container is measured (server render, before hydration), lay out for 960px
+  // but in proportions, so the rows can't be wider than a phone screen.
+  const isMeasured = rows.length > 0;
+  const layoutRows = isMeasured ? rows : buildJustifiedRows(images, 960);
+
   return (
     <div ref={rootRef} className="gallery-stack">
-      {(rows.length ? rows : buildJustifiedRows(images, 960)).map((row, rowIndex) => {
-        const rowStartIndex = (rows.length ? rows : buildJustifiedRows(images, 960))
+      {layoutRows.map((row, rowIndex) => {
+        const rowStartIndex = layoutRows
           .slice(0, rowIndex)
           .reduce((sum, previousRow) => sum + previousRow.items.length, 0);
 
@@ -616,7 +621,11 @@ const GalleryGrid = ({
           <div
             key={`${sectionId}-row-${rowIndex}`}
             className="gallery-row"
-            style={{ gap: `${GALLERY_GAP}px`, height: `${row.height}px` }}
+            style={
+              isMeasured
+                ? { gap: `${GALLERY_GAP}px`, height: `${row.height}px` }
+                : { gap: `${GALLERY_GAP}px`, aspectRatio: `960 / ${row.height}` }
+            }
           >
             {row.items.map(({ image, width, height }, indexInRow) => {
               const absoluteIndex = rowStartIndex + indexInRow;
@@ -626,7 +635,11 @@ const GalleryGrid = ({
                 <div
                   key={image.originalPath}
                   className="gallery-tile"
-                  style={{ width: `${width}px`, flexBasis: `${width}px` }}
+                  style={
+                    isMeasured
+                      ? { width: `${width}px`, flexBasis: `${width}px` }
+                      : { flex: `${width} 1 0px` }
+                  }
                 >
                   <div className="group relative h-full overflow-hidden rounded-xl bg-[#c6cfce]">
                     <a
@@ -648,7 +661,7 @@ const GalleryGrid = ({
                         className="h-full w-full rounded-xl object-cover transition duration-500 ease-out group-hover:scale-[1.02]"
                         width={image.width}
                         height={image.height}
-                        style={{ height: `${height}px`, width: `${width}px` }}
+                        style={isMeasured ? { height: `${height}px`, width: `${width}px` } : undefined}
                         placeholder="empty"
                       />
                     </a>
