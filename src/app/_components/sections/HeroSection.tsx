@@ -71,13 +71,8 @@ export const HeroSection = ({
           <p className="mx-auto mb-0 max-w-[34ch] text-base leading-7 text-[#ebf8f7] sm:text-[1.1rem]">
             At the heart of the Volcanoes National Park.
           </p>
-          <p
-            className="mx-auto mb-0 mt-5 hidden w-fit bg-gradient-to-b from-[#b3202f] to-[#8a1524] px-9 py-1.5 text-lg leading-7 text-[#ffe9b8] christmas:block sm:text-xl"
-            style={{
-              clipPath:
-                "polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%)",
-            }}
-          >
+          <p className="mx-auto mt-4 hidden items-center justify-center gap-2 font-[Merriweather,serif] text-lg italic text-[#ffedc6] christmas:flex sm:text-xl">
+            <span aria-hidden="true" className="h-9 w-12 shrink-0 bg-[url(/images/seasonal/sprig.webp)] bg-contain bg-center bg-no-repeat" />
             Noheli Nziza from Kinigi
           </p>
         </div>
