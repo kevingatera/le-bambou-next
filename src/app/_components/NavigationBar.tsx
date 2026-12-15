@@ -128,7 +128,7 @@ export const NavigationBar = () => {
   return (
     <div
       id="navigation-bar"
-      className={`sticky top-0 z-50 flex items-center bg-[#b9c5c4] px-1 shadow-md transition-all duration-300 ease-out md:px-10 lg:px-[95px] ${
+      className={`sticky top-0 z-50 flex items-center bg-[#b9c5c4] px-1 ${pathname === "/booking" ? "shadow-none" : "shadow-md"} transition-all duration-300 ease-out md:px-10 lg:px-[95px] ${
         isScrolled ? "min-h-20 md:min-h-22" : "min-h-28"
       }`}
     >
