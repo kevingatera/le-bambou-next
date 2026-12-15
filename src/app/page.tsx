@@ -5,11 +5,12 @@ import { BookingCallToActionWithReservationSection } from "./_components/section
 import { TestimonialSection } from "./_components/sections/TestimonialSection";
 import { DiscoverRoomsSection } from "./_components/sections/DiscoverRoomsSection";
 import { EventAnnouncementSection } from "./_components/sections/EventAnnouncementSection";
+import { getActiveKwitaIzina } from "./_components/sections/kwitaIzina";
 import { type Metadata } from "next";
 import { sharedMetadata } from "./metadata";
 
-// The homepage contains the annual Kwita Izina announcement, whose year and
-// confirmed details must be evaluated when the page is requested.
+// The homepage shows the annual Kwita Izina announcement only inside its date
+// window, so it must be evaluated when the page is requested.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -32,13 +33,15 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
+  const kwitaIzina = getActiveKwitaIzina();
+
   return (
     <HydrateClient>
       <main className="flex min-h-screen flex-grow flex-col">
-        <HeroSection />
+        <HeroSection kwitaIzinaYear={kwitaIzina?.year} />
         <BookingCallToActionWithReservationSection />
         <HotelDescriptionSection />
-        <EventAnnouncementSection />
+        {kwitaIzina && <EventAnnouncementSection event={kwitaIzina} />}
         <DiscoverRoomsSection />
         <TestimonialSection />
       </main>
