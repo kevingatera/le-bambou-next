@@ -37,7 +37,7 @@ export default async function Home() {
     <HydrateClient>
       <main>
         <AboutUsBannerSection />
-        <div className="h-[120px] min-h-[7.5rem] bg-[#566c6a] py-[60px]"></div>
+        <div className="h-[120px] min-h-30 bg-button py-[60px]"></div>
         <HistoryVisionValuesSection />
 
         <section className="mx-auto max-w-[calc(100vw-2rem)] md:max-w-[calc(100vw-4rem)]">

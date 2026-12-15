@@ -53,7 +53,7 @@ export const HeroLights = () => (
       <span
         key={index}
         // Every other bulb is dropped on phones so the strand stays sparse.
-        className={`absolute -ml-[3px] h-[6px] w-[6px] rounded-full bg-[#ffecc2] shadow-[0_0_8px_rgba(244,199,123,0.55)] sm:shadow-[0_0_8px_3px_rgba(244,199,123,0.8),0_0_28px_10px_rgba(244,199,123,0.3)] motion-safe:animate-strand-light sm:-ml-1 sm:h-2 sm:w-2 ${
+        className={`absolute ml-[-3px] h-[6px] w-[6px] rounded-full bg-[#ffecc2] shadow-[0_0_8px_rgba(244,199,123,0.55)] sm:shadow-[0_0_8px_3px_rgba(244,199,123,0.8),0_0_28px_10px_rgba(244,199,123,0.3)] motion-safe:animate-strand-light sm:-ml-1 sm:h-2 sm:w-2 ${
           index % 2 ? "hidden sm:block" : ""
         }`}
         style={{

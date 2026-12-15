@@ -19,10 +19,10 @@ export const FamilyCottageFeatureSection = () => {
 
   return (
     <section className="px-4 pb-12 pt-16 sm:px-6 sm:pb-16 sm:pt-20 lg:px-8 lg:pb-20 lg:pt-24">
-      <div className="mx-auto max-w-[82rem]">
+      <div className="mx-auto max-w-328">
         <div className="grid items-center gap-8 rounded-[28px] bg-[#dfe5e4] px-5 py-5 shadow-[0_1px_0_rgba(255,255,255,0.55)_inset] sm:gap-10 sm:px-6 sm:py-6 lg:grid-cols-[1.32fr_0.92fr]">
           <div className="space-y-7">
-            <div className="inline-flex self-start rounded-full bg-[#748963] px-4 py-2 text-[13px] font-medium uppercase tracking-[0.24em] text-[#f3f7f6] shadow-sm">
+            <div className="inline-flex self-start rounded-full bg-[#748963] px-4 py-2 text-[13px] font-medium uppercase tracking-[0.24em] text-[#f3f7f6] shadow-xs">
               New cottage
             </div>
             <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,0.94fr)_232px]">
@@ -65,26 +65,26 @@ export const FamilyCottageFeatureSection = () => {
           <div className="flex h-full flex-col justify-between gap-8 px-2 py-3 sm:px-4">
           <div className="space-y-6">
             <div className="space-y-3">
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#566c6a]/80 sm:text-xs">
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-button/80 sm:text-xs">
                 Family cottage
               </p>
               <h2 className="max-w-[12ch] text-[2rem] leading-[0.95] text-[#2c2c2c] sm:text-[2.5rem]">
                 Family Cottage
               </h2>
-              <p className="max-w-[34ch] text-sm leading-6 text-[#2c2c2c]/82 sm:text-base">
+              <p className="max-w-[34ch] text-sm leading-6 sm:text-base">
                 A newer standalone cottage designed for families and longer stays, with extra privacy, more space, and a layout made for settling in together.
               </p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#2c2c2c]/72">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                 <span>Full board from $500</span>
-                <span className="hidden h-1 w-1 rounded-full bg-[#566c6a]/45 sm:block" />
+                <span className="hidden h-1 w-1 rounded-full bg-button/45 sm:block" />
                 <span>Up to 4 guests</span>
-                <span className="hidden h-1 w-1 rounded-full bg-[#566c6a]/45 sm:block" />
+                <span className="hidden h-1 w-1 rounded-full bg-button/45 sm:block" />
                 <span>Recently added</span>
               </div>
             </div>
-            <div className="grid gap-4 rounded-[20px] border border-[#8ca09f]/35 bg-white/45 p-5 text-sm text-[#2c2c2c]/82">
+            <div className="grid gap-4 rounded-[20px] border border-[#8ca09f]/35 bg-white/45 p-5 text-sm">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#566c6a]/75">
+                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-button/75">
                   Why it stands apart
                 </p>
                 <p className="mt-1 leading-6">

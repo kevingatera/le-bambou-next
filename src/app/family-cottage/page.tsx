@@ -78,7 +78,7 @@ export default function FamilyCottagePage() {
               <p className="mb-3 text-sm font-medium uppercase tracking-[0.08em] text-[#d7dfde]">
                 Standalone Accommodation
               </p>
-              <h1 className="text-4xl leading-tight sm:text-5xl">
+              <h1 className="text-4xl leading-tight sm:text-5xl sm:leading-none">
                 Family Cottage
               </h1>
               <p className="mt-4 text-base leading-7 text-[#ebf8f7] sm:text-lg">

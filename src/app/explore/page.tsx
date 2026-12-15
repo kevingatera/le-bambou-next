@@ -36,7 +36,7 @@ export default async function Home() {
     <HydrateClient>
       <main>
         <AttractionsUsBannerSection />
-        <div className="h-[120px] min-h-[7.5rem] bg-[#566c6a] py-[60px]"></div>
+        <div className="h-[120px] min-h-30 bg-button py-[60px]"></div>
         <CommunitySection />
         <InsideAttractionsListSection />
         <div className="learn-more-padding">

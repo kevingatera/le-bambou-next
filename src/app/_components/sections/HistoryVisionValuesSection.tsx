@@ -17,7 +17,7 @@ export const HistoryVisionValuesSection = async () => {
             <div className="px-0 sm:px-4 md:px-8 lg:px-16">
                 <div className="">
                     <h2 className="text-2xl md:text-3xl lg:text-4xl py-4">
-                        <strong id="Kinigi-journey" className="font-[400]">
+                        <strong id="Kinigi-journey" className="font-normal">
                             Our commitment to exceptional service, sustainable
                             practices, and embracing the natural beauty of
                             Volcanoes National Park sets us apart.
@@ -32,7 +32,7 @@ export const HistoryVisionValuesSection = async () => {
                             loading="eager"
                             sizes="(max-width: 479px) 83vw, (max-width: 767px) 81vw, (max-width: 991px) 83vw, 18vw"
                             alt="Le Bambou Gorilla Lodge entrance detail"
-                            className="rounded-lg w-full h-[27rem] object-cover object-center md:h-auto"
+                            className="rounded-lg w-full h-108 object-cover object-center md:h-auto"
                             width={1950}
                             height={2600}
                             unoptimized

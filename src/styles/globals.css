@@ -1,3 +1,111 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+  Tailwind is imported in parts: Tailwind 3's preflight, and no cascade layers
+  for preflight or utilities. layout.tsx loads the unlayered webflow.css and
+  normalize.css after this file, and the site was built on Tailwind 3's
+  cascade, where specificity and order decide between those files and
+  utilities. Layered utilities would lose to every unlayered rule (for example
+  normalize's h1 font-size).
+*/
+@import "tailwindcss/theme.css" layer(theme);
+@import "./preflight-v3.css";
+
+/* Tailwind 3 hover, which also applies on touch screens after a tap. */
+@custom-variant hover (&:hover);
+
+/* Seasonal elements: `hidden christmas:block`. See src/app/_utils/season.ts. */
+@custom-variant christmas (html[data-season="christmas"] &);
+
+@theme {
+  --font-sans:
+    Varela Round, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --color-button: #566c6a;
+
+  /* Tailwind 3 values for the palette colors the site uses. */
+  --color-gray-50: #f9fafb;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-900: #111827;
+  --color-red-100: #fee2e2;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-green-100: #dcfce7;
+  --color-green-600: #16a34a;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-800: #1e40af;
+
+  /*
+    Tailwind 3 line heights. Tailwind 4's are unitless ratios, which children
+    with their own font size inherit as a ratio instead of a length.
+  */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
+  --animate-bounce-slow: bounce 3s infinite;
+  --animate-bounce-subtle: bounce-subtle 2.5s infinite;
+  --animate-strand-light: strand-light 0.9s ease-out both;
+
+  @keyframes strand-light {
+    0% {
+      opacity: 0.1;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes bounce-subtle {
+    0%,
+    100% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+      transform: translateY(-10px);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+}
+
+/*
+  Tailwind 3's space-x/space-y: a margin on every visible child after the
+  first. Tailwind 4 puts the margin after each child under :where(), which
+  loses to element margins from preflight and webflow.css. The reset after
+  the utilities cancels Tailwind 4's own space rules.
+*/
+@utility space-y-* {
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-top: calc(var(--spacing) * --value(number));
+    margin-bottom: 0;
+  }
+}
+
+@utility space-x-* {
+  & > :not([hidden]) ~ :not([hidden]) {
+    margin-right: 0;
+    margin-left: calc(var(--spacing) * --value(number));
+  }
+}
+
+/* Tailwind 3 scanned only these files; Tailwind 4 would scan the whole repo. */
+@source "../**/*.tsx";
+@tailwind utilities source(none);
+
+:where([class*="space-y-"] > *) {
+  margin-block: 0;
+}
+
+:where([class*="space-x-"] > *) {
+  margin-inline: 0;
+}

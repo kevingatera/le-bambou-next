@@ -13,7 +13,7 @@ const navItems = [
 export const StaySectionNav = () => {
   return (
     <nav
-      className="-mt-px sticky z-40 border-t border-white/10 bg-[#566c6a] px-4 py-3 shadow-md transition-[top,padding,box-shadow] duration-300 ease-out sm:py-5"
+      className="-mt-px sticky z-40 border-t border-white/10 bg-button px-4 py-3 shadow-md transition-[top,padding,box-shadow] duration-300 ease-out sm:py-5"
       style={{ top: "calc(var(--navigation-bar-height, 7rem) - 1px)" }}
     >
       <div className="container mx-auto">
@@ -22,10 +22,10 @@ export const StaySectionNav = () => {
             <li key={href} className="min-w-0 sm:min-w-fit">
               <Link
                 href={href}
-                className="group relative flex min-h-[2.75rem] items-center justify-center rounded-md px-2 py-2 text-center leading-tight text-[#ebf8f7] transition-colors hover:bg-white/8 hover:text-white sm:min-h-0 sm:rounded-none sm:px-0"
+                className="group relative flex min-h-11 items-center justify-center rounded-md px-2 py-2 text-center leading-tight text-[#ebf8f7] transition-colors hover:text-white sm:min-h-0 sm:rounded-none sm:px-0"
               >
                 <span>{label}</span>
-                <span className="absolute bottom-0 left-1/2 hidden h-0.5 w-full max-w-[3.5rem] -translate-x-1/2 origin-center scale-x-0 bg-[#ebf8f7] transition-transform duration-300 group-hover:scale-x-100 sm:block" />
+                <span className="absolute bottom-0 left-1/2 hidden h-0.5 w-full max-w-14 -translate-x-1/2 origin-center scale-x-0 bg-[#ebf8f7] transition-transform duration-300 group-hover:scale-x-100 sm:block" />
               </Link>
             </li>
           ))}

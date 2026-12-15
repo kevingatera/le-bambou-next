@@ -190,7 +190,7 @@ export const BookingCallToActionWithReservationSection = () => {
                   id="checkIn"
                   value={checkIn}
                   onChange={(e) => setCheckIn(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
                   required
                 />
               </div>
@@ -206,7 +206,7 @@ export const BookingCallToActionWithReservationSection = () => {
                   id="checkOut"
                   value={checkOut}
                   onChange={(e) => setCheckOut(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
                   required
                 />
               </div>
@@ -223,7 +223,7 @@ export const BookingCallToActionWithReservationSection = () => {
                   value={adults}
                   onChange={(e) => setAdults(parseInt(e.target.value))}
                   min="1"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
                   required
                 />
               </div>
@@ -240,7 +240,7 @@ export const BookingCallToActionWithReservationSection = () => {
                   value={children05}
                   onChange={(e) => setChildren05(parseInt(e.target.value))}
                   min="0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
                 />
               </div>
               <div className="col-span-1 md:col-span-2 lg:col-span-1">
@@ -256,7 +256,7 @@ export const BookingCallToActionWithReservationSection = () => {
                   value={children616}
                   onChange={(e) => setChildren616(parseInt(e.target.value))}
                   min="0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
                 />
               </div>
               <div className="text-center content-end col-span-4 md:col-span-2 lg:col-span-2">
@@ -272,11 +272,11 @@ export const BookingCallToActionWithReservationSection = () => {
         </div>
         {isBookingModalOpen && (
           <div
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
             onClick={closeBookingModal}
           >
             <div
-              className="bg-[#d7dfde] p-6 rounded-lg max-w-3xl w-full max-h-[100dvh] md:max-h-[90dvh] overflow-y-auto"
+              className="bg-[#d7dfde] p-6 rounded-lg max-w-3xl w-full max-h-dvh md:max-h-[90dvh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <button

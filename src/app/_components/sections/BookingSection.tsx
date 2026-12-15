@@ -70,7 +70,7 @@ const FormField: React.FC<FormFieldProps> = (
         onChange={(e) => onChange(e.target.value)}
         min={min}
         className={`w-full px-3 py-2 border ${error ? "border-red-500" : "border-gray-300"
-          } rounded-md focus:outline-none focus:ring-4 focus:ring-[rgba(16,24,40,.05)]`}
+          } rounded-md focus:outline-hidden focus:ring-4 focus:ring-[rgba(16,24,40,.05)]`}
         required={required}
       />
       {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
@@ -769,7 +769,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         : ""
         }`}
     >
-      <div className="container mx-auto max-w-[80rem] px-4 py-2 sm:px-4 md:px-8 lg:px-16">
+      <div className="container mx-auto max-w-7xl px-4 py-2 sm:px-4 md:px-8 lg:px-16">
         {submitStatus === "success" ? (
           <BookingSuccessOverlay onDismiss={() => {
             setSubmitStatus("idle");
@@ -858,10 +858,10 @@ const Breadcrumbs: React.FC<
       </ol>
       {isLastStep
         ? (
-          <div className="absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-[#d7dfde] to-transparent pointer-events-none" />
+          <div className="absolute left-0 top-0 h-full w-16 bg-linear-to-r/srgb from-[#d7dfde] to-transparent pointer-events-none" />
         )
         : (
-          <div className="absolute -right-4 top-0 h-full w-16 bg-gradient-to-l from-[#d7dfde] to-transparent pointer-events-none" />
+          <div className="absolute -right-4 top-0 h-full w-16 bg-linear-to-l/srgb from-[#d7dfde] to-transparent pointer-events-none" />
         )}
     </nav>
   );
@@ -1069,7 +1069,7 @@ const RoomSelectionForm: React.FC<{
                     setEditingRoomKey(null); // Revert to text display
                   }}
                   onBlur={() => setEditingRoomKey(null)} // Revert if clicked away
-                  className="w-full p-2 border rounded bg-white shadow-sm focus:ring-2 focus:ring-button focus:border-button"
+                  className="w-full p-2 border rounded-sm bg-white shadow-xs focus:ring-2 focus:ring-button focus:border-button"
                   autoFocus
                 >
                   {availableRoomTypes.map(rt => (
@@ -1084,7 +1084,7 @@ const RoomSelectionForm: React.FC<{
                   <button
                     type="button"
                     onClick={() => setEditingRoomKey(`${room.type}-${index}`)}
-                    className="ml-3 text-sm text-button hover:text-button-dark font-medium focus:outline-none underline"
+                    className="ml-3 text-sm text-button hover:text-button-dark font-medium focus:outline-hidden underline"
                   >
                     Change
                   </button>
@@ -1092,12 +1092,12 @@ const RoomSelectionForm: React.FC<{
               )}
             </div>
 
-            <div className="flex-shrink-0 space-y-2">
+            <div className="shrink-0 space-y-2">
               <select
                 value={room.boardType}
                 onChange={(e) =>
                   onUpdateBoardType(room.type, e.target.value as BoardType)}
-                className="w-full p-2 border rounded"
+                className="w-full p-2 border rounded-sm"
               >
                 <option value="fullBoard">
                   Full Board (${roomPrices[room.type].fullBoard})
@@ -1147,7 +1147,7 @@ const RoomSelectionForm: React.FC<{
                 key={rt}
                 type="button"
                 onClick={() => onAddOrIncrement(rt, "fullBoard")}
-                className="px-4 py-2 bg-button text-white rounded-md hover:bg-[#2c2c2c] focus:outline-none focus:ring-2 focus:ring-blue-300 transition duration-150"
+                className="px-4 py-2 bg-button text-white rounded-md hover:bg-[#2c2c2c] focus:outline-hidden focus:ring-2 focus:ring-blue-300 transition duration-150"
               >
                 Add {rt} Room
               </button>
@@ -1177,14 +1177,14 @@ const AdditionalServicesForm: React.FC<{
       <div>
         <label className="block mb-1 font-medium">Additional Services</label>
         {additionalServices.map((service) => (
-          <div key={service.id} className="flex items-center justify-between py-1 min-h-[2rem]">
+          <div key={service.id} className="flex items-center justify-between py-1 min-h-8">
             <div className="flex items-center flex-1 mr-4">
               <input
                 type="checkbox"
                 id={service.id}
                 checked={selectedServices.includes(service.id)}
                 onChange={() => handleServiceChange(service.id)}
-                className="mr-2 flex-shrink-0"
+                className="mr-2 shrink-0"
               />
               <label htmlFor={service.id} className="flex items-center space-x-2 select-none">
                 <span>
@@ -1196,7 +1196,7 @@ const AdditionalServicesForm: React.FC<{
               </label>
             </div>
 
-            <div className="flex-shrink-0 w-24 flex justify-end">
+            <div className="shrink-0 w-24 flex justify-end">
               {service.allowQuantity && (
                 <span
                   className={`inline-flex items-center transition-opacity duration-200 ${selectedServices.includes(service.id) ? 'opacity-100' : 'opacity-0 pointer-events-none'
@@ -1211,7 +1211,7 @@ const AdditionalServicesForm: React.FC<{
                   >
                     -
                   </button>
-                  <span className="px-3 py-1 bg-white border-t border-b text-sm min-w-[2rem] text-center">
+                  <span className="px-3 py-1 bg-white border-t border-b text-sm min-w-8 text-center">
                     {serviceCounts[service.id] ?? 1}
                   </span>
                   <button
@@ -1236,7 +1236,7 @@ const AdditionalServicesForm: React.FC<{
           id="message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-4 focus:ring-[rgba(16,24,40,.05)] h-32"
+          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-4 focus:ring-[rgba(16,24,40,.05)] h-32"
           placeholder="Any special requests or information you'd like to add to your reservation..."
         >
         </textarea>
