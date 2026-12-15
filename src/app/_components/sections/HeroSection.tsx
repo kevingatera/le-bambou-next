@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { HeroLights } from "~/app/_components/seasonal/HeroLights";
 
 export const HeroSection = ({
   kwitaIzinaYear,
@@ -28,6 +29,8 @@ export const HeroSection = ({
         loading="eager"
         priority={true}
       />
+
+      <HeroLights />
 
       {/* Kwita Izina Event Callout - Bottom Center Button */}
       {kwitaIzinaYear && (
@@ -67,6 +70,9 @@ export const HeroSection = ({
           </h1>
           <p className="mx-auto mb-0 max-w-[34ch] text-base leading-7 text-[#ebf8f7] sm:text-[1.1rem]">
             At the heart of the Volcanoes National Park.
+          </p>
+          <p className="mb-0 mt-3 hidden text-base leading-7 text-[#f6dca8] christmas:block">
+            Noheli Nziza from Kinigi.
           </p>
         </div>
       </div>
