@@ -9,6 +9,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
 import { FloatingWhatsAppButton } from "~/app/_components/FloatingWhatsAppButton";
 import { PostHogAnalyticsProvider } from "~/app/_components/analytics/PostHogAnalyticsProvider";
+import { seasonScript } from "~/app/_utils/season";
 
 const cloudflareWebAnalyticsToken =
   process.env.NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN;
@@ -73,6 +74,9 @@ export default function RootLayout({
       className={`${varelaRound.variable} font-sans`}
       suppressHydrationWarning={true}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
+      </head>
       <Script
         id="structured-data"
         type="application/ld+json"
