@@ -15,8 +15,8 @@ importers:
         specifier: ^3.1190.0
         version: 3.1190.0
       '@datadog/browser-rum':
-        specifier: ^6.33.0
-        version: 6.33.0
+        specifier: ^7.21.0
+        version: 7.21.0
       '@next/third-parties':
         specifier: ^16.5.1
         version: 16.5.1(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -281,19 +281,22 @@ packages:
     resolution: {integrity: sha512-mE7CnaDw8d6YZeACu9N6OVAI/XJ0G4QmWGBfQ0jC+1UOvZheAwPeygLhDZ1sCce9lR4q/NuCfa4r6Jqs86Mgcg==}
     engines: {node: '>=6.9.0'}
 
-  '@datadog/browser-core@6.33.0':
-    resolution: {integrity: sha512-h/xuBuY4Xi32CbBHkChMMWlOQ4al/mFF08x3o0hqrderfJvX7VO5tD3OVNwF+pfMXOGlDtBCIhwazr9sn24h3g==}
+  '@datadog/browser-core@7.21.0':
+    resolution: {integrity: sha512-31XX9Vl8+FlZAm5nU53WR3ady1EZCNOT5QkoFHGwdbkZsaTyW3f2CKL77miT4MQf2sTC7QSY40MJBCHg2BVd1w==}
 
-  '@datadog/browser-rum-core@6.33.0':
-    resolution: {integrity: sha512-Ais4x7zQBrBI6JyILYwFAmjUsqy0iQp2C7JcEEfzU4YYYcVO3DGpyVuYYrqHT27jY1QToHY8EnQUr3Yaj6saDA==}
+  '@datadog/browser-rum-core@7.21.0':
+    resolution: {integrity: sha512-Y2B3uTIicT/RvFtzBDw08lZaMXraYYh+RWXCrgpJVhTIqyIAdBiJF9QoM8r6v6jWyNVzz6djNIaE/9sHx+fmHQ==}
 
-  '@datadog/browser-rum@6.33.0':
-    resolution: {integrity: sha512-zdxs1PyKt1RQ/fdxsmaCJUeBhB+leCIaPJBcum7uDi/DL8nuu9A9NUc5qGVPlY9zc12v7t2NI8bLpOrMjv+jTg==}
+  '@datadog/browser-rum@7.21.0':
+    resolution: {integrity: sha512-r8ZAvCpM70KsmltzhZCqbAuGYLqrkP58nHu/KB/RQmJZHIhDY7s7B2+0OSdWHgUPhxBQc3FwzJ5sAobpHg/+Cg==}
     peerDependencies:
-      '@datadog/browser-logs': 6.33.0
+      '@datadog/browser-logs': 7.21.0
     peerDependenciesMeta:
       '@datadog/browser-logs':
         optional: true
+
+  '@datadog/js-core@0.0.25':
+    resolution: {integrity: sha512-NsuEXt4IvEB7SHrBoPf/wDAVbR4TY/kB/owYdv6wEHg5UZiGcUIda/RIKpllNaUjrpzEu22jUzK8wSt3eU+SsA==}
 
   '@drizzle-team/brocli@0.10.2':
     resolution: {integrity: sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w==}
@@ -3371,16 +3374,22 @@ snapshots:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
 
-  '@datadog/browser-core@6.33.0': {}
-
-  '@datadog/browser-rum-core@6.33.0':
+  '@datadog/browser-core@7.21.0':
     dependencies:
-      '@datadog/browser-core': 6.33.0
+      '@datadog/js-core': 0.0.25
 
-  '@datadog/browser-rum@6.33.0':
+  '@datadog/browser-rum-core@7.21.0':
     dependencies:
-      '@datadog/browser-core': 6.33.0
-      '@datadog/browser-rum-core': 6.33.0
+      '@datadog/browser-core': 7.21.0
+      '@datadog/js-core': 0.0.25
+
+  '@datadog/browser-rum@7.21.0':
+    dependencies:
+      '@datadog/browser-core': 7.21.0
+      '@datadog/browser-rum-core': 7.21.0
+      '@datadog/js-core': 0.0.25
+
+  '@datadog/js-core@0.0.25': {}
 
   '@drizzle-team/brocli@0.10.2': {}
 
