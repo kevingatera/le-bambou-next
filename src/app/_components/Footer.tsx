@@ -25,13 +25,12 @@ export const Footer = () => {
                         <div className="max-width-416">
                             <Link
                                 href="/"
-                                aria-current="page"
                                 className="logo spark-margin-bottom-32px w-inline-block text-[#2c2c2c] font-bold"
                             >
                                 <Image
                                     src="/images/White-writing4x.png"
                                     loading="lazy"
-                                    alt=""
+                                    alt="Le Bambou Gorilla Lodge home"
                                     width={200}
                                     height={200}
                                 />
@@ -80,37 +79,29 @@ export const Footer = () => {
                         <div className="flexed-row-of-links flex-wrap pt-4">
                             <Link
                                 href="/about"
-                                className={`font-bold bg-transparent border-none py-3 mr-6 leading-none transition-colors duration-150 hover:text-[#ebf8f7] ${isActive("/about")
-                                    ? "text-[#2c2c2c]"
-                                    : "text-[#ebf8f7]"
-                                    }`}
+                                className={`font-bold bg-transparent border-none py-3 mr-6 leading-none text-[#ebf8f7] underline-offset-4 hover:underline ${isActive("/about") ? "underline" : ""}`}
+                                aria-current={isActive("/about") ? "page" : undefined}
                             >
                                 About
                             </Link>
                             <Link
                                 href="/contact"
-                                className={`font-bold bg-transparent border-none py-3 mr-6 leading-none transition-colors duration-150 hover:text-[#ebf8f7 ${isActive("/contact")
-                                    ? "text-[#2c2c2c]"
-                                    : "text-[#ebf8f7]"
-                                    }`}
+                                className={`font-bold bg-transparent border-none py-3 mr-6 leading-none text-[#ebf8f7] underline-offset-4 hover:underline ${isActive("/contact") ? "underline" : ""}`}
+                                aria-current={isActive("/contact") ? "page" : undefined}
                             >
                                 Contact
                             </Link>
                             <Link
                                 href="/hotel-policies"
-                                className={`font-bold bg-transparent border-none py-3 mr-6 leading-none transition-colors duration-150 hover:text-[#ebf8f7] ${isActive("/hotel-policies")
-                                    ? "text-[#2c2c2c]"
-                                    : "text-[#ebf8f7]"
-                                    }`}
+                                className={`font-bold bg-transparent border-none py-3 mr-6 leading-none text-[#ebf8f7] underline-offset-4 hover:underline ${isActive("/hotel-policies") ? "underline" : ""}`}
+                                aria-current={isActive("/hotel-policies") ? "page" : undefined}
                             >
                                 Bookings & Cancellations
                             </Link>
                             <Link
                                 href="/gorilla-visitation-guidelines"
-                                className={`font-bold bg-transparent border-none py-3 mr-6 leading-none transition-colors duration-150 hover:text-[#ebf8f7] ${isActive("/gorilla-visitation-guidelines")
-                                    ? "text-[#2c2c2c]"
-                                    : "text-[#ebf8f7]"
-                                    }`}
+                                className={`font-bold bg-transparent border-none py-3 mr-6 leading-none text-[#ebf8f7] underline-offset-4 hover:underline ${isActive("/gorilla-visitation-guidelines") ? "underline" : ""}`}
+                                aria-current={isActive("/gorilla-visitation-guidelines") ? "page" : undefined}
                             >
                                 Gorilla&nbsp;Guidelines
                             </Link>
@@ -122,7 +113,7 @@ export const Footer = () => {
                 <div className="footer-container w-container">
                     <div className="flex-row _24px-row-spacing">
                         <p className="footer-text">
-                            Copyright © 2024 | Le Bambou Gorilla Lodge
+                            Copyright © {new Date().getFullYear()} | Le Bambou Gorilla Lodge
                         </p>
                         <p className="footer-text hidden text-sm! text-[#ffe9b8]! christmas:block">
                             Noheli Nziza n&apos;Umwaka Mushya Muhire
