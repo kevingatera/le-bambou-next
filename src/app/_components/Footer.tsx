@@ -124,7 +124,7 @@ export const Footer = () => {
                         <p className="footer-text">
                             Copyright © 2024 | Le Bambou Gorilla Lodge
                         </p>
-                        <p className="footer-text hidden sm:christmas:block">
+                        <p className="footer-text hidden text-sm! text-[#ffe9b8]! christmas:block">
                             Noheli Nziza n&apos;Umwaka Mushya Muhire
                         </p>
                         <div className="social-link-row">
