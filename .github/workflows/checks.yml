@@ -3,6 +3,9 @@ name: Checks
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   checks:
     name: Lint, types, build and page width
