@@ -282,6 +282,7 @@ export const BookingCallToActionWithReservationSection = () => {
               <button
                 onClick={closeBookingModal}
                 className="float-right text-4xl"
+                aria-label="Close booking"
               >
                 &times;
               </button>
