@@ -40,7 +40,7 @@ export const CommunitySection = async () => {
           <div className="small-space"></div>
         </div>
         <div className="w-auto flex-initial">
-          <div className="w-layout-grid grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             <div className="bg-[#b9c5c4] rounded-lg flex flex-col justify-start overflow-hidden">
               <div className="w-full h-48 md:h-56 lg:h-64 flex justify-center items-start overflow-hidden">
                 <Image

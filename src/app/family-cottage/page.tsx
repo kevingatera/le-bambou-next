@@ -75,9 +75,6 @@ export default function FamilyCottagePage() {
           />
           <div className="relative mx-auto flex min-h-[calc(100dvh-7rem)] max-w-6xl items-end px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
             <div className="max-w-3xl rounded-lg bg-[rgba(121,98,90,0.9)] px-5 py-6 text-[#ebf8f7] sm:px-8 sm:py-8">
-              <p className="mb-3 text-sm font-medium uppercase tracking-[0.08em] text-[#d7dfde]">
-                Standalone Accommodation
-              </p>
               <h1 className="text-4xl leading-tight sm:text-5xl sm:leading-none">
                 Family Cottage
               </h1>
@@ -108,9 +105,9 @@ export default function FamilyCottagePage() {
             <div className="rounded-lg bg-[#b9c5c4] p-5 sm:p-7">
               <h2 className="text-3xl text-[#2c2c2c]">Why Choose The Cottage</h2>
               <p className="mt-4 text-base leading-7 text-[#2c2c2c] sm:text-lg">
-                The Family Cottage is positioned as its own accommodation product for guests
-                who need more privacy, more sleeping space, and a stay that feels less like
-                a standard room and more like a base for a shared trip.
+                The Family Cottage suits guests who want more privacy and more sleeping
+                space, and a stay that feels less like a standard room and more like a base
+                for a shared trip.
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-md bg-[#d7dfde] p-4">
@@ -157,8 +154,8 @@ export default function FamilyCottagePage() {
                 </div>
               </div>
               <p className="mt-6 text-sm leading-6 text-[#2c2c2c]">
-                Rates match the Family room type in the booking flow, but the cottage now
-                stands on its own as a featured accommodation with a dedicated page.
+                Rates are per night. To book the cottage online, choose the Family room
+                type.
               </p>
             </div>
           </div>

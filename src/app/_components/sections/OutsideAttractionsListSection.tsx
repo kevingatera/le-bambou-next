@@ -11,7 +11,7 @@ export const OutsideAttractionsListSection = () => {
       price: "Free of charge*",
     },
     {
-      title: "Musanze Caves:",
+      title: "Musanze Caves",
       image: "/images/DwiI_I7WkAATzND.jpg",
       description:
         "Explore the Musanze Caves, a network of lava tubes located a short distance from Kinigi. Marvel at the geological formations and learn about the volcanic history of the region.",
@@ -24,7 +24,7 @@ export const OutsideAttractionsListSection = () => {
       price: "Free of charge*",
     },
     {
-      title: "Buhanga Eco-Park:",
+      title: "Buhanga Eco-Park",
       image: "/images/buhanga-eco-park.jpg",
       description:
         "Discover the Buhanga Eco-Park, located in Musanze District. Explore the forest reserve, guided by locals, and learn about traditional rituals, cultural practices, and medicinal plants.",
