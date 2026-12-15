@@ -1,4 +1,7 @@
+@import url('https://fonts.googleapis.com/css?family=Varela+Round:400|Merriweather:300,300italic,400,400italic,700,700italic,900,900italic&display=swap');
 @import "tailwindcss";
+@import "./le-bambou-gorilla-lodge.webflow.css" layer(utilities);
+@import "./normalize.css" layer(utilities);
 
 @custom-variant christmas (html[data-season="christmas"] &);
 
@@ -56,5 +59,11 @@
   input::placeholder,
   textarea::placeholder {
     color: var(--color-gray-400);
+  }
+
+  input,
+  select,
+  textarea {
+    background-color: #fff;
   }
 }

@@ -1,6 +1,4 @@
 import "~/styles/globals.css";
-import "~/styles/le-bambou-gorilla-lodge.webflow.css";
-import "~/styles/normalize.css";
 
 import { type Metadata } from "next";
 import { Varela_Round } from "next/font/google";
