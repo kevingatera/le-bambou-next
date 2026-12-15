@@ -352,8 +352,11 @@ export const NavigationBar = () => {
 
         {/* Mobile Hamburger Menu */}
         <button
-          className="md:hidden text-gray-700 focus:outline-hidden px-4"
+          className="md:hidden flex min-h-11 items-center text-gray-700 focus:outline-hidden px-4"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
         >
           <svg
             className="w-8 h-8"
@@ -386,7 +389,7 @@ export const NavigationBar = () => {
 
       {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-0 left-0 w-full h-dvh bg-white z-50 flex flex-col p-4 overflow-y-auto">
+        <div id="mobile-navigation" className="md:hidden absolute top-0 left-0 w-full h-dvh bg-white z-50 flex flex-col p-4 overflow-y-auto">
           <div className="flex items-center justify-between mb-4">
             {/* Logo */}
             <Link
@@ -406,6 +409,7 @@ export const NavigationBar = () => {
             <button
               className="text-gray-700 focus:outline-hidden"
               onClick={() => setIsMobileMenuOpen(false)}
+              aria-label="Close menu"
             >
               <svg
                 className="w-8 h-8 mb-8 mr-1"

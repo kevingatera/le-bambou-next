@@ -692,8 +692,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         );
       case "Review & Book":
         return (
-          <div className="flex flex-col h-[calc(100vh-16rem)] md:h-[calc(100vh-16rem)]">
-            <div className="flex-1 overflow-y-auto pr-2">
+          // The inner scroller fits the review into the modal. On the page it clipped the
+          // room summary, so there the page scrolls instead.
+          <div className={mode === "modal" ? "flex h-[calc(100vh-16rem)] flex-col" : "flex flex-col"}>
+            <div className={mode === "modal" ? "flex-1 overflow-y-auto pr-2" : ""}>
               <ReviewBooking
                 roomSelections={roomSelections}
                 checkIn={checkIn}
@@ -834,11 +836,10 @@ const Breadcrumbs: React.FC<
     }
   }, [currentStep]);
 
-  const isLastStep = currentStep === steps[steps.length - 1];
-
   return (
-    <nav className="mb-4 relative overflow-hidden">
-      <ol className="flex items-center space-x-2 text-sm whitespace-nowrap">
+    <nav className="mb-4">
+      {/* Wraps on phones: a one-line trail cut off the later steps. */}
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm whitespace-nowrap">
         {steps.map((step, index) => {
           const isCompleted = index < steps.indexOf(currentStep);
           const isCurrent = step === currentStep;
@@ -864,13 +865,6 @@ const Breadcrumbs: React.FC<
           );
         })}
       </ol>
-      {isLastStep
-        ? (
-          <div className="absolute left-0 top-0 h-full w-16 bg-linear-to-r/srgb from-[#d7dfde] to-transparent pointer-events-none" />
-        )
-        : (
-          <div className="absolute -right-4 top-0 h-full w-16 bg-linear-to-l/srgb from-[#d7dfde] to-transparent pointer-events-none" />
-        )}
     </nav>
   );
 };
@@ -1117,23 +1111,25 @@ const RoomSelectionForm: React.FC<{
                   Bed & Breakfast (${roomPrices[room.type].bedAndBreakfast})
                 </option>
               </select>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center">
                 <button
                   type="button"
                   onClick={() => onRemoveOrDecrement(room.type)}
-                  className="p-2 text-red-600 hover:bg-red-100 rounded-md"
+                  aria-label={`One fewer ${room.type} room`}
+                  className="min-h-11 min-w-11 rounded-l bg-gray-200 px-3 text-lg hover:bg-gray-300"
                 >
-                  Fewer
+                  -
                 </button>
-                <span className="py-2 px-3 bg-white border rounded-md">
+                <span className="flex min-h-11 min-w-11 items-center justify-center border-t border-b bg-white px-3">
                   {room.count}
                 </span>
                 <button
                   type="button"
                   onClick={() => onAddOrIncrement(room.type, room.boardType)}
-                  className="p-2 text-green-600 hover:bg-green-100 rounded-md"
+                  aria-label={`One more ${room.type} room`}
+                  className="min-h-11 min-w-11 rounded-r bg-gray-200 px-3 text-lg hover:bg-gray-300"
                 >
-                  More
+                  +
                 </button>
               </div>
             </div>
@@ -1340,7 +1336,7 @@ const ReviewBooking: React.FC<{
             <div className="space-y-1 text-xs">
               {roomSelections.map((room, index) => (
                 <div key={index} className="flex justify-between">
-                  <span>{room.count} × {room.type} Bed ({room.boardType})</span>
+                  <span>{room.count} × {room.type} Bed ({boardTypeLabels[room.boardType]})</span>
                   <span>${roomPrices[room.type][room.boardType] * numberOfDays * room.count}</span>
                 </div>
               ))}
@@ -1382,6 +1378,12 @@ const ReviewBooking: React.FC<{
       </div>
     );
   };
+
+const boardTypeLabels: Record<BoardType, string> = {
+  fullBoard: "Full Board",
+  halfBoard: "Half Board",
+  bedAndBreakfast: "Bed & Breakfast",
+};
 
 const BookingSuccessOverlay: React.FC<{ onDismiss: () => void }> = ({ onDismiss }) => {
   return (
