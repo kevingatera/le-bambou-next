@@ -76,6 +76,13 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
+        {/* Turbopack drops remote @import from bundled CSS, so this can't live in webflow.css. */}
+        {/* The root layout covers every page; the rule targets pages/_document. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Varela+Round:400|Merriweather:300,300italic,400,400italic,700,700italic,900,900italic&display=swap"
+        />
       </head>
       <Script
         id="structured-data"

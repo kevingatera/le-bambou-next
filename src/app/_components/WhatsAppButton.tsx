@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { WhatsAppIcon } from "./icons/social/WhatsAppIcon";
 import { motion } from "framer-motion";
 import { captureAnalyticsEvent } from "./analytics/posthogEvents";

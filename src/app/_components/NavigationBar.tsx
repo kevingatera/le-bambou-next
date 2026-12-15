@@ -1,11 +1,48 @@
 "use client";
 
-import React, { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import type React from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { DropdownArrow } from "~/app/_components/icons/DropDownArrow";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { captureAnalyticsEvent } from "./analytics/posthogEvents";
+
+const CustomLink = (
+  { href, children, className, onHashNavigate }: {
+    href: string;
+    children: React.ReactNode;
+    className?: string;
+    onHashNavigate: (hash: string) => void;
+  },
+) => {
+  const router = useRouter();
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (href === "/stay#Rooms") {
+      captureAnalyticsEvent("booking_nav_click", {
+        href,
+        placement: "navigation",
+      });
+    }
+    router.push(href);
+    if (href.includes("#")) {
+      const hash = href.split("#")[1];
+      onHashNavigate(`#${hash}`);
+    }
+  };
+
+  return (
+    <Link
+      href={href}
+      onClick={handleClick}
+      className={className}
+      scroll={false}
+    >
+      {children}
+    </Link>
+  );
+};
 
 export const NavigationBar = () => {
   const [hoveredDropdown, setHoveredDropdown] = useState<string | null>(null);
@@ -14,7 +51,6 @@ export const NavigationBar = () => {
     null,
   );
   const pathname = usePathname();
-  const router = useRouter();
   const [activeHash, setActiveHash] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -89,40 +125,6 @@ export const NavigationBar = () => {
     }, 100);
   }, []);
 
-  const CustomLink = (
-    { href, children, className }: {
-      href: string;
-      children: React.ReactNode;
-      className?: string;
-    },
-  ) => {
-    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-      e.preventDefault();
-      if (href === "/stay#Rooms") {
-        captureAnalyticsEvent("booking_nav_click", {
-          href,
-          placement: "navigation",
-        });
-      }
-      router.push(href);
-      if (href.includes("#")) {
-        const hash = href.split("#")[1];
-        scrollToHash(`#${hash}`);
-      }
-    };
-
-    return (
-      <Link
-        href={href}
-        onClick={handleClick}
-        className={className}
-        scroll={false}
-      >
-        {children}
-      </Link>
-    );
-  };
-
   return (
     <div
       id="navigation-bar"
@@ -176,6 +178,7 @@ export const NavigationBar = () => {
               </div>
               <nav className="absolute left-0 top-full transform translate-y-2 z-10 opacity-0 invisible bg-[#b9c5c4] border border-black/75 transition-all duration-300 ease-in-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:visible mt-2">
                 <CustomLink
+                  onHashNavigate={scrollToHash}
                   href="/family-cottage"
                   className={`navbar-dropdown-link block px-6 py-2 hover:bg-[#d7dfde] text-base ${isActive("/family-cottage")
                     ? "text-[#2c2c2c] font-bold"
@@ -185,6 +188,7 @@ export const NavigationBar = () => {
                   Family&nbsp;Cottage
                 </CustomLink>
                 <CustomLink
+                  onHashNavigate={scrollToHash}
                   href="/stay#Amenities"
                   className={`navbar-dropdown-link block px-6 py-2 hover:bg-[#d7dfde] text-base ${isActive("/stay#Amenities") && activeHash === "#Amenities"
                     ? "text-[#2c2c2c] font-bold"
@@ -194,6 +198,7 @@ export const NavigationBar = () => {
                   Amenities
                 </CustomLink>
                 <CustomLink
+                  onHashNavigate={scrollToHash}
                   href="/stay#Rooms"
                   className={`navbar-dropdown-link block px-6 py-2 hover:bg-[#d7dfde] text-base ${isActive("/stay#Rooms") && activeHash === "#Rooms"
                     ? "text-[#2c2c2c] font-bold"
@@ -203,6 +208,7 @@ export const NavigationBar = () => {
                   Room&nbsp;Types
                 </CustomLink>
                 <CustomLink
+                  onHashNavigate={scrollToHash}
                   href="/stay#Hotel-Gallery"
                   className={`navbar-dropdown-link block px-6 py-2 hover:bg-[#d7dfde] text-base ${isActive("/stay#Hotel-Gallery") &&
                     activeHash === "#Hotel-Gallery"
@@ -240,6 +246,7 @@ export const NavigationBar = () => {
               </div>
               <nav className="absolute w-[185px] left-0 top-full transform translate-y-2 z-10 opacity-0 invisible bg-[#b9c5c4] border border-black/75 transition-all duration-300 ease-in-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:visible mt-2">
                 <CustomLink
+                  onHashNavigate={scrollToHash}
                   href="/explore#Kinigi-journey"
                   className={`navbar-dropdown-link block px-6 py-2 hover:bg-[#d7dfde] text-base ${isActive("/explore#Kinigi-journey") &&
                     activeHash === "#Kinigi-journey"
@@ -250,6 +257,7 @@ export const NavigationBar = () => {
                   Journey
                 </CustomLink>
                 <CustomLink
+                  onHashNavigate={scrollToHash}
                   href="/explore#inside-volcanoes-park"
                   className={`navbar-dropdown-link block px-6 py-2 hover:bg-[#d7dfde] text-base ${isActive("/explore#inside-volcanoes-park") &&
                     activeHash === "#inside-volcanoes-park"
@@ -260,6 +268,7 @@ export const NavigationBar = () => {
                   Inside The Park
                 </CustomLink>
                 <CustomLink
+                  onHashNavigate={scrollToHash}
                   href="/explore#outside-volcanoes-park"
                   className={`navbar-dropdown-link block px-6 py-2 hover:bg-[#d7dfde] text-base ${isActive("/explore#outside-volcanoes-park") &&
                     activeHash === "#outside-volcanoes-park"
@@ -316,6 +325,7 @@ export const NavigationBar = () => {
           <div className="flex items-center justify-end flex-1">
             {/* Book Now Button */}
             <CustomLink
+              onHashNavigate={scrollToHash}
               href="/stay#Rooms"
               className={`navbarbutton align-end transition-all duration-300 ${
                 isScrolled ? "px-4 py-2 text-base" : ""
@@ -424,6 +434,7 @@ export const NavigationBar = () => {
                 {mobileSubMenuOpen === "stay" && (
                   <div className="mt-3 ml-4 flex flex-col space-y-4">
                     <CustomLink
+                      onHashNavigate={scrollToHash}
                       href="/family-cottage"
                       className={`text-gray-600 text-base ${isActive("/family-cottage")
                         ? "text-[#2c2c2c] font-bold"
@@ -433,6 +444,7 @@ export const NavigationBar = () => {
                       Family Cottage
                     </CustomLink>
                     <CustomLink
+                      onHashNavigate={scrollToHash}
                       href="/stay#Amenities"
                       className={`text-gray-600 text-base ${isActive("/stay#Amenities")
                         ? "text-[#2c2c2c] font-bold"
@@ -442,6 +454,7 @@ export const NavigationBar = () => {
                       Amenities
                     </CustomLink>
                     <CustomLink
+                      onHashNavigate={scrollToHash}
                       href="/stay#Rooms"
                       className={`text-gray-600 text-base ${isActive("/stay#Rooms")
                         ? "text-[#2c2c2c] font-bold"
@@ -451,6 +464,7 @@ export const NavigationBar = () => {
                       Room Types
                     </CustomLink>
                     <CustomLink
+                      onHashNavigate={scrollToHash}
                       href="/stay#Hotel-Gallery"
                       className={`text-gray-600 text-base ${isActive("/stay#Hotel-Gallery")
                         ? "text-[#2c2c2c] font-bold"
@@ -487,6 +501,7 @@ export const NavigationBar = () => {
                 {mobileSubMenuOpen === "explore" && (
                   <div className="mt-3 ml-4 flex flex-col space-y-4">
                     <CustomLink
+                      onHashNavigate={scrollToHash}
                       href="/explore#Kinigi-journey"
                       className={`text-gray-600 text-base ${isActive("/explore#Kinigi-journey")
                         ? "text-[#2c2c2c] font-bold"
@@ -496,6 +511,7 @@ export const NavigationBar = () => {
                       Journey
                     </CustomLink>
                     <CustomLink
+                      onHashNavigate={scrollToHash}
                       href="/explore#inside-volcanoes-park"
                       className={`text-gray-600 text-base ${isActive("/explore#inside-volcanoes-park")
                         ? "text-[#2c2c2c] font-bold"
@@ -505,6 +521,7 @@ export const NavigationBar = () => {
                       Inside The Park
                     </CustomLink>
                     <CustomLink
+                      onHashNavigate={scrollToHash}
                       href="/explore#outside-volcanoes-park"
                       className={`text-gray-600 text-base ${isActive("/explore#outside-volcanoes-park")
                         ? "text-[#2c2c2c] font-bold"
@@ -533,6 +550,7 @@ export const NavigationBar = () => {
             <div className="flex items-end justify-end flex-1 md:hidden mt-6">
               {/* Book Now Button */}
               <CustomLink
+                onHashNavigate={scrollToHash}
                 href="/stay#Rooms"
                 className="navbarbutton w-full text-center py-2 bg-button text-white rounded block"
               >
