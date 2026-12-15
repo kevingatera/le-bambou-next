@@ -42,7 +42,7 @@ export const CommunitySection = async () => {
         <div className="w-auto flex-initial">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             <div className="bg-[#b9c5c4] rounded-lg flex flex-col justify-start overflow-hidden">
-              <div className="w-full h-48 md:h-56 lg:h-64 flex justify-center items-start overflow-hidden">
+              <div className="w-full h-48 md:h-auto md:aspect-video lg:aspect-auto lg:h-64 flex justify-center items-start overflow-hidden">
                 <Image
                   src={culturalImage}
                   loading="lazy"
@@ -67,7 +67,7 @@ export const CommunitySection = async () => {
               </div>
             </div>
             <div className="bg-[#b9c5c4] rounded-lg flex flex-col justify-start overflow-hidden">
-              <div className="w-full h-48 md:h-56 lg:h-64 flex justify-center items-start overflow-hidden">
+              <div className="w-full h-48 md:h-auto md:aspect-video lg:aspect-auto lg:h-64 flex justify-center items-start overflow-hidden">
                 <Image
                   src={danceImage}
                   loading="lazy"
@@ -92,7 +92,7 @@ export const CommunitySection = async () => {
               </div>
             </div>
             <div className="bg-[#b9c5c4] rounded-lg flex flex-col justify-start overflow-hidden">
-              <div className="w-full h-48 md:h-56 lg:h-64 flex justify-center items-start overflow-hidden">
+              <div className="w-full h-48 md:h-auto md:aspect-video lg:aspect-auto lg:h-64 flex justify-center items-start overflow-hidden">
                 <Image
                   src={drummingImage}
                   loading="lazy"
@@ -101,7 +101,7 @@ export const CommunitySection = async () => {
                   width={1950}
                   height={2600}
                   unoptimized
-                  className="object-cover w-full h-full"
+                  className="object-cover object-[center_62%] w-full h-full"
                   blurDataURL={await dynamicBlurDataUrl(
                     drummingImage,
                   )}
