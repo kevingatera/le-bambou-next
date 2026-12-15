@@ -55,11 +55,11 @@
 
   --animate-bounce-slow: bounce 3s infinite;
   --animate-bounce-subtle: bounce-subtle 2.5s infinite;
-  --animate-strand-light: strand-light 0.9s ease-out both;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite alternate;
 
-  @keyframes strand-light {
+  @keyframes twinkle {
     0% {
-      opacity: 0.1;
+      opacity: 0.25;
     }
     100% {
       opacity: 1;

@@ -137,7 +137,7 @@ export const NavigationBar = () => {
         <Link
           href="/"
           aria-current="page"
-          className="w-nav-brand text-[#2c2c2c] font-bold md:hidden"
+          className="w-nav-brand relative text-[#2c2c2c] font-bold md:hidden"
         >
           <Image
             src="/images/Asset-34x.png"
@@ -146,6 +146,13 @@ export const NavigationBar = () => {
             alt=""
             className="transition-all duration-300"
             priority={true}
+          />
+          {/* Christmas wreath around the logo. A plain img, so nothing is preloaded out of season. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/seasonal/wreath.svg"
+            alt=""
+            className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[126%] max-w-none -translate-x-1/2 -translate-y-[47.2%] christmas:block"
           />
         </Link>
 
@@ -308,7 +315,7 @@ export const NavigationBar = () => {
             <Link
               href="/"
               aria-current="page"
-              className="w-nav-brand text-[#2c2c2c] font-bold hidden md:block"
+              className="w-nav-brand relative text-[#2c2c2c] font-bold hidden md:block"
             >
               <Image
                 src="/images/Asset-34x.png"
@@ -317,6 +324,13 @@ export const NavigationBar = () => {
                 height={isScrolled ? 52 : 90}
                 alt=""
                 className="transition-all duration-300"
+              />
+              {/* Christmas wreath around the logo. A plain img, so nothing is preloaded out of season. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/seasonal/wreath.svg"
+                alt=""
+                className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[137%] max-w-none -translate-x-1/2 -translate-y-[47.2%] christmas:block"
               />
             </Link>
           </div>

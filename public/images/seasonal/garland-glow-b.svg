@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 138" width="420" height="138"><defs>
+<radialGradient id="cherry" cx="36%" cy="32%" r="70%"><stop offset="0" stop-color="#f0655a"/><stop offset=".45" stop-color="#b81f2e"/><stop offset="1" stop-color="#5f0a17"/></radialGradient>
+<radialGradient id="gold" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="#ffd978"/><stop offset="1" stop-color="#c8922e"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffdf9c" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc861" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c62a3a"/><stop offset="1" stop-color="#7d0f20"/></linearGradient>
+<filter id="shade" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs><circle cx="175" cy="91" r="25" fill="url(#halo)"/><circle cx="350" cy="49" r="25" fill="url(#halo)"/></svg>
