@@ -1,34 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-
-type KwitaIzinaDetails = {
-  ceremonyDate?: string;
-  dateStatus: "confirmed" | "projected";
-  eventNumber?: number;
-  babiesNamed?: number;
-  theme?: string;
-};
-
-const confirmedEvents: Record<number, KwitaIzinaDetails> = {
-  2026: {
-    ceremonyDate: "2026-09-04",
-    dateStatus: "confirmed",
-    eventNumber: 21,
-    babiesNamed: 22,
-    theme: "Conservation is Life: Sustaining the Future",
-  },
-};
-
-// Since 2016, the normal pattern has been the first Friday of September.
-// Confirmed dates above override this forecast when RDB publishes an official
-// schedule or an exceptional event date.
-const getFirstFridayOfSeptember = (year: number) => {
-  const date = new Date(Date.UTC(year, 8, 1));
-  const daysUntilFriday = (5 - date.getUTCDay() + 7) % 7;
-  date.setUTCDate(1 + daysUntilFriday);
-  return date.toISOString().slice(0, 10);
-};
+import { type ActiveKwitaIzina } from "./kwitaIzina";
 
 const getOrdinal = (value: number) => {
   const remainder = value % 100;
@@ -46,12 +19,12 @@ const getOrdinal = (value: number) => {
   }
 };
 
-export const EventAnnouncementSection = () => {
-  const year = new Date().getFullYear();
-  const details = confirmedEvents[year] ?? {
-    ceremonyDate: getFirstFridayOfSeptember(year),
-    dateStatus: "projected" as const,
-  };
+export const EventAnnouncementSection = ({
+  event,
+}: {
+  event: ActiveKwitaIzina;
+}) => {
+  const { year, details } = event;
   const ceremonyDate = details.ceremonyDate
     ? new Date(`${details.ceremonyDate}T12:00:00Z`)
     : null;
