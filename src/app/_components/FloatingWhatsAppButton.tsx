@@ -4,6 +4,7 @@ import type React from "react";
 import { useEffect, useState, useRef } from "react";
 import { WhatsAppIcon } from "./icons/social/WhatsAppIcon";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { captureAnalyticsEvent } from "./analytics/posthogEvents";
 
 interface FloatingWhatsAppButtonProps {
@@ -18,6 +19,7 @@ export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({
   const [isFooterWhatsAppVisible, setIsFooterWhatsAppVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const buttonRef = useRef<HTMLAnchorElement>(null);
+  const pathname = usePathname();
 
   const formattedPhone = phoneNumber.replace(/\D/g, "");
   const whatsappUrl = `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
@@ -56,6 +58,10 @@ export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({
     ease: "easeOut" as const,
   };
 
+  // On /booking the button lands on the form's Next and Confirm buttons.
+  // The footer's WhatsApp button stays available there.
+  if (pathname === "/booking") return null;
+
   return (
     <AnimatePresence>
       {!isFooterWhatsAppVisible && (
@@ -64,7 +70,7 @@ export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed bottom-4 right-4 z-50 flex items-center justify-center overflow-hidden rounded-full bg-[#25D366] text-white shadow-lg transition-colors hover:bg-[#1aa350] md:bottom-6 md:right-6"
+          className="fixed bottom-4 right-4 z-40 flex items-center justify-center overflow-hidden rounded-full bg-[#25D366] text-white shadow-lg transition-colors hover:bg-[#1aa350] md:bottom-6 md:right-6"
           aria-label="Chat on WhatsApp"
           title="Chat with us on WhatsApp"
           onHoverStart={() => setIsHovered(true)}
@@ -111,12 +117,11 @@ export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({
           style={{ minWidth: '3rem' }}
         >
           <div className="flex items-center justify-center">
-            <span className="z-10 h-5 w-5 shrink-0 md:h-6 md:w-6">
-              <WhatsAppIcon />
-            </span>
+            {/* No sizing wrapper: the 24px svg overflowed a 20px phone box and sat 2px off centre. */}
+            <WhatsAppIcon />
             <motion.span
-              className="ml-2 whitespace-nowrap overflow-hidden"
-              initial={{ opacity: 0, width: 0 }}
+              className="whitespace-nowrap overflow-hidden"
+              initial={{ opacity: 0, width: 0, marginLeft: 0 }}
               animate={{
                 opacity: isHovered ? 1 : 0,
                 width: isHovered ? 'auto' : 0,
