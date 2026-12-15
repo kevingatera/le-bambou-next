@@ -1,8 +1,8 @@
 // Fails when any page is wider than the screen, so phones can't scroll it sideways.
 // Usage: node scripts/check-page-width.mjs [base-url]   (default http://localhost:3000)
-// Every src/app/**/page.tsx is checked at phone, tablet and desktop widths, once with
-// images loaded and once with them blocked: lazy images that haven't loaded yet have
-// caused overflow that a loaded page hides.
+// Every src/app/**/page.tsx is checked at phone, tablet and desktop widths in three states,
+// each of which has hidden overflow the others didn't: images loaded, images blocked (lazy
+// images not loaded yet) and JavaScript off (the server render a slow phone shows first).
 import { readdirSync } from "node:fs";
 import { chromium } from "playwright";
 
@@ -18,9 +18,15 @@ const routes = readdirSync("src/app", { recursive: true })
 const browser = await chromium.launch();
 const failures = [];
 
-for (const blockImages of [false, true]) {
+const states = [
+  { label: "", blockImages: false, javaScriptEnabled: true },
+  { label: " (images blocked)", blockImages: true, javaScriptEnabled: true },
+  { label: " (JavaScript off)", blockImages: false, javaScriptEnabled: false },
+];
+
+for (const { label: stateLabel, blockImages, javaScriptEnabled } of states) {
   for (const width of widths) {
-    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const page = await browser.newPage({ viewport: { width, height: 900 }, javaScriptEnabled });
     if (blockImages) {
       await page.route("**/*", (route) =>
         route.request().resourceType() === "image" ? route.abort() : route.continue(),
@@ -36,7 +42,7 @@ for (const blockImages of [false, true]) {
           .slice(0, 3)
           .map((element) => `<${element.tagName.toLowerCase()} class="${element.getAttribute("class") ?? ""}">`),
       }));
-      const label = `${route} at ${width}px${blockImages ? " (images blocked)" : ""}`;
+      const label = `${route} at ${width}px${stateLabel}`;
       // A page that failed to render is narrow too, so a blank page must not pass.
       if (!response?.ok() || result.textLength < 200) {
         failures.push(`${label}: page did not render (status ${response?.status()})`);
@@ -49,7 +55,7 @@ for (const blockImages of [false, true]) {
 }
 
 await browser.close();
-console.log(`Checked ${routes.length} pages at ${widths.join(", ")}px, with and without images.`);
+console.log(`Checked ${routes.length} pages at ${widths.join(", ")}px in ${states.length} states.`);
 if (failures.length > 0) {
   console.error(failures.join("\n"));
   process.exit(1);
