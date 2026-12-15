@@ -1,0 +1,45 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types, build and page width
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Types
+        run: pnpm exec tsc --noEmit
+
+      - name: Build
+        run: pnpm build
+        env:
+          SKIP_ENV_VALIDATION: 1
+
+      - name: Page width
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm start --port 3000 &
+          curl -sf --retry 30 --retry-connrefused --retry-delay 2 -o /dev/null http://localhost:3000
+          node scripts/check-page-width.mjs http://localhost:3000
+        env:
+          SKIP_ENV_VALIDATION: 1

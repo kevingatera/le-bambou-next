@@ -77,7 +77,7 @@ export const Footer = () => {
                                 />
                             </div>
                         </div>
-                        <div className="flexed-row-of-links pt-4">
+                        <div className="flexed-row-of-links flex-wrap pt-4">
                             <Link
                                 href="/about"
                                 className={`font-bold bg-transparent border-none py-3 mr-6 leading-none transition-colors duration-150 hover:text-[#ebf8f7] ${isActive("/about")

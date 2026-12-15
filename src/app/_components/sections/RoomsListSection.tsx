@@ -199,8 +199,9 @@ const RoomImageCarousel = ({ images, roomTitle, isPriority = false }: {
         return null;
     }
 
+    // max-w-full: until the image loads, this flex item sizes to the img's 600px CSS width.
     return (
-        <div className="relative group">
+        <div className="relative group max-w-full">
             <a
                 href="#"
                 className="inline-block w-full"
