@@ -71,15 +71,18 @@ export const HeroSection = ({
           <p className="mx-auto mb-0 max-w-[34ch] text-base leading-7 text-[#ebf8f7] sm:text-[1.1rem]">
             At the heart of the Volcanoes National Park.
           </p>
-          <p
-            className="mx-auto mb-0 mt-5 hidden w-fit bg-gradient-to-b from-[#b3202f] to-[#8a1524] px-9 py-1.5 text-lg leading-7 text-[#ffe9b8] christmas:block sm:text-xl"
-            style={{
-              clipPath:
-                "polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%)",
-            }}
-          >
-            Noheli Nziza from Kinigi
-          </p>
+          <div className="mt-3 hidden christmas:block">
+            {/* A plain img, so nothing is preloaded out of season. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/seasonal/sprig.webp"
+              alt=""
+              className="mx-auto h-[63px] w-[180px] sm:h-[77px] sm:w-[220px]"
+            />
+            <p className="-mt-1 mb-0 font-[Merriweather,serif] text-[1.45rem] italic leading-8 text-[#ffe2a6] sm:text-[1.7rem] sm:leading-9">
+              Noheli Nziza from Kinigi
+            </p>
+          </div>
         </div>
       </div>
     </section>

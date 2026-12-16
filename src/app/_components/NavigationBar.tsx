@@ -147,12 +147,12 @@ export const NavigationBar = () => {
             className="transition-all duration-300"
             priority={true}
           />
-          {/* Christmas wreath around the logo. A plain img, so nothing is preloaded out of season. */}
+          {/* Christmas wreath round the logo. A plain img, so nothing is preloaded out of season. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/seasonal/wreath.svg"
+            src="/images/seasonal/wreath.webp"
             alt=""
-            className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[126%] max-w-none -translate-x-1/2 -translate-y-[47.2%] christmas:block"
+            className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[122%] max-w-none -translate-x-1/2 -translate-y-1/2 christmas:block"
           />
         </Link>
 
@@ -325,12 +325,12 @@ export const NavigationBar = () => {
                 alt=""
                 className="transition-all duration-300"
               />
-              {/* Christmas wreath around the logo. A plain img, so nothing is preloaded out of season. */}
+              {/* Christmas wreath round the logo. A plain img, so nothing is preloaded out of season. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/seasonal/wreath.svg"
+                src="/images/seasonal/wreath.webp"
                 alt=""
-                className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[137%] max-w-none -translate-x-1/2 -translate-y-[47.2%] christmas:block"
+                className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[126%] max-w-none -translate-x-1/2 -translate-y-1/2 christmas:block"
               />
             </Link>
           </div>
