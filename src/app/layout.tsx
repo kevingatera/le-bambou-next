@@ -81,7 +81,7 @@ export default function RootLayout({
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css?family=Varela+Round:400|Merriweather:300,300italic,400,400italic,700,700italic,900,900italic&display=swap"
+          href="https://fonts.googleapis.com/css?family=Varela+Round:400|Great+Vibes:400|Merriweather:300,300italic,400,400italic,700,700italic,900,900italic&display=swap"
         />
       </head>
       <Script
