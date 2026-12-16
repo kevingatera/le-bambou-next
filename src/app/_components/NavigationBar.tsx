@@ -147,6 +147,13 @@ export const NavigationBar = () => {
             className="transition-all duration-300"
             priority={true}
           />
+          {/* Christmas wreath round the logo. A plain img, so nothing is preloaded out of season. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/seasonal/wreath.webp"
+            alt=""
+            className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[122%] max-w-none -translate-x-1/2 -translate-y-1/2 christmas:block"
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -317,6 +324,13 @@ export const NavigationBar = () => {
                 height={isScrolled ? 52 : 90}
                 alt=""
                 className="transition-all duration-300"
+              />
+              {/* Christmas wreath round the logo. A plain img, so nothing is preloaded out of season. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/seasonal/wreath.webp"
+                alt=""
+                className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[126%] max-w-none -translate-x-1/2 -translate-y-1/2 christmas:block"
               />
             </Link>
           </div>
