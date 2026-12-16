@@ -8,7 +8,7 @@ export const TestimonialSection = () => {
         <div className="testimonial-center-heading">
           <h2 className="testimonial-heading-no-margins">
             <em className="italic-text">
-              Testimonials: &quot;Hear What Our Guests Have to Say&quot;
+              What our guests say
             </em>
           </h2>
         </div>
