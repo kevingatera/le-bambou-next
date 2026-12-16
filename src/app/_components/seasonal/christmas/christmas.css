@@ -1,0 +1,207 @@
+/*
+  The Christmas theme: deep green, cream and gold, with photographic
+  decorations. Every rule applies only while <html data-season="christmas">,
+  so out of season the page is untouched and none of the images load.
+*/
+
+.christmas-hero-decor,
+.christmas-greeting,
+.christmas-wreath,
+.christmas-footer-greeting {
+  display: none;
+}
+
+html[data-season="christmas"] {
+  --christmas-green: #0d281b;
+  --christmas-green-lit: #1c4230;
+  --christmas-cream: #f4ecd8;
+  --christmas-gold: #d9b45f;
+  --christmas-gold-text: #ecc977;
+}
+
+/* Navigation bar. The phone menu drawer keeps its own colours. */
+html[data-season="christmas"] #navigation-bar {
+  background-color: var(--christmas-green);
+}
+
+html[data-season="christmas"] #navigation-bar > div > nav,
+html[data-season="christmas"] #navigation-bar > div > nav a,
+html[data-season="christmas"] #navigation-bar > div > nav a div,
+html[data-season="christmas"] #navigation-bar > div > button {
+  color: var(--christmas-cream);
+}
+
+html[data-season="christmas"] #navigation-bar > div > nav nav {
+  background-color: var(--christmas-green);
+  border-color: rgb(217 180 95 / 0.6);
+}
+
+html[data-season="christmas"] #navigation-bar > div > nav nav a:hover {
+  background-color: var(--christmas-green-lit);
+}
+
+html[data-season="christmas"] #navigation-bar > div > nav .navbarbutton {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--christmas-gold);
+}
+
+html[data-season="christmas"] #navigation-bar > div > nav .navbarbutton:hover {
+  background-color: var(--christmas-green-lit);
+}
+
+/*
+  The wreath round the logo. --wreath-hole is the hole's share of the wreath
+  image's width, --wreath-size the wreath's width as a share of the logo's
+  box, and the logo is scaled to just fill the hole.
+*/
+html[data-season="christmas"] [data-seasonal="logo"] {
+  --wreath-hole: 0.59;
+  --wreath-size: 1.36;
+  /* The hole sits a little above the middle of the image. */
+  --wreath-drop: 3%;
+}
+
+html[data-season="christmas"] [data-seasonal="logo"] > img:first-child {
+  scale: calc(var(--wreath-hole) * var(--wreath-size) * 0.97);
+}
+
+html[data-season="christmas"] .christmas-wreath {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--wreath-size) * 100%);
+  aspect-ratio: 1;
+  translate: -50% calc(-50% + var(--wreath-drop));
+  background: url(/images/seasonal/christmas/wreath.webp) center / contain
+    no-repeat;
+  pointer-events: none;
+}
+
+/* Hero decorations. */
+html[data-season="christmas"] .christmas-hero-decor {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  pointer-events: none;
+}
+
+html[data-season="christmas"] .christmas-corner {
+  position: absolute;
+  top: 0;
+  width: min(42vw, 430px);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+html[data-season="christmas"] .christmas-corner-left {
+  left: 0;
+  aspect-ratio: 750 / 717;
+  background-image: url(/images/seasonal/christmas/corner-left.webp);
+  background-position: left top;
+}
+
+html[data-season="christmas"] .christmas-corner-right {
+  right: 0;
+  aspect-ratio: 750 / 717;
+  background-image: url(/images/seasonal/christmas/corner-right.webp);
+  background-position: right top;
+}
+
+html[data-season="christmas"] .christmas-lights {
+  position: absolute;
+  top: 0;
+  right: 20%;
+  left: 20%;
+  aspect-ratio: 1900 / 285;
+  background: url(/images/seasonal/christmas/lights.webp) center / 100% 100%
+    no-repeat;
+  filter: brightness(1.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season="christmas"] .christmas-lights {
+    animation: christmas-twinkle 2.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes christmas-twinkle {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Welcome card: green with a gold outline, and room for the bow. */
+html[data-season="christmas"] [data-seasonal="hero-card"] {
+  padding-bottom: 4.5rem;
+  background-color: rgb(12 40 26 / 0.86);
+  box-shadow:
+    0 0 0 1.5px var(--christmas-gold),
+    0 18px 50px rgb(0 0 0 / 0.4);
+}
+
+html[data-season="christmas"] .christmas-greeting {
+  display: block;
+  margin-top: 1rem;
+}
+
+html[data-season="christmas"] .christmas-greeting svg {
+  display: block;
+  width: 220px;
+  height: 28px;
+  margin: 0 auto;
+  color: var(--christmas-gold);
+}
+
+html[data-season="christmas"] .christmas-greeting p {
+  margin: 0.25rem 0 0;
+  color: var(--christmas-gold-text);
+  font-family: "Great Vibes", Merriweather, serif;
+  font-size: min(1.95rem, 7.4vw);
+  line-height: 1.25;
+  word-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+html[data-season="christmas"] .christmas-bow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 260px;
+  aspect-ratio: 780 / 318;
+  translate: -50% 56%;
+  background: url(/images/seasonal/christmas/bow.webp) center / contain
+    no-repeat;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  html[data-season="christmas"] [data-seasonal="hero-card"] {
+    padding-bottom: 6rem;
+  }
+
+  html[data-season="christmas"] .christmas-greeting svg {
+    width: 260px;
+  }
+
+  html[data-season="christmas"] .christmas-greeting p {
+    font-size: 3.5rem;
+  }
+
+  html[data-season="christmas"] .christmas-bow {
+    width: 380px;
+  }
+}
+
+/* Footer greeting. */
+html[data-season="christmas"] .footer-text.christmas-footer-greeting {
+  display: block;
+  color: #ffe2a6;
+  font-family: Merriweather, serif;
+  font-size: 1rem;
+  font-style: italic;
+}

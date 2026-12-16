@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback } from "react";
+import { FooterGreeting } from "~/app/_components/seasonal";
 import { FacebookIcon } from "./icons/social/FacebookIcon";
 import { WhatsAppButton } from "./WhatsAppButton";
 import Image from "next/image";
@@ -115,9 +116,7 @@ export const Footer = () => {
                         <p className="footer-text">
                             Copyright © {new Date().getFullYear()} | Le Bambou Gorilla Lodge
                         </p>
-                        <p className="footer-text hidden font-[Merriweather,serif]! text-base! italic text-[#ffe2a6]! christmas:block">
-                            Noheli Nziza n&apos;Umwaka Mushya Muhire
-                        </p>
+                        <FooterGreeting />
                         <div className="social-link-row">
                             <a
                                 aria-label="Facebook"

@@ -12,9 +12,6 @@
 /* Tailwind 3 hover, which also applies on touch screens after a tap. */
 @custom-variant hover (&:hover);
 
-/* Seasonal elements: `hidden christmas:block`. See src/app/_utils/season.ts. */
-@custom-variant christmas (html[data-season="christmas"] &);
-
 @theme {
   --font-sans:
     Varela Round, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
@@ -55,16 +52,7 @@
 
   --animate-bounce-slow: bounce 3s infinite;
   --animate-bounce-subtle: bounce-subtle 2.5s infinite;
-  --animate-twinkle: twinkle 2.6s ease-in-out infinite alternate;
 
-  @keyframes twinkle {
-    0% {
-      opacity: 0.7;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
   @keyframes bounce-subtle {
     0%,
     100% {
@@ -108,37 +96,4 @@
 
 :where([class*="space-x-"] > *) {
   margin-inline: 0;
-}
-
-/*
-  The Christmas colours of the navigation bar: deep green with cream links and
-  a gold outline on Book Now. The phone menu drawer keeps its own colours.
-*/
-html[data-season="christmas"] #navigation-bar {
-  background-color: #0d281b;
-}
-
-html[data-season="christmas"] #navigation-bar > div > nav,
-html[data-season="christmas"] #navigation-bar > div > nav a,
-html[data-season="christmas"] #navigation-bar > div > nav a div,
-html[data-season="christmas"] #navigation-bar > div > button {
-  color: #f4ecd8;
-}
-
-html[data-season="christmas"] #navigation-bar > div > nav nav {
-  background-color: #0d281b;
-  border-color: rgb(217 180 95 / 0.6);
-}
-
-html[data-season="christmas"] #navigation-bar > div > nav nav a:hover {
-  background-color: #1c4230;
-}
-
-html[data-season="christmas"] #navigation-bar > div > nav .navbarbutton {
-  background-color: transparent;
-  box-shadow: inset 0 0 0 1.5px #d9b45f;
-}
-
-html[data-season="christmas"] #navigation-bar > div > nav .navbarbutton:hover {
-  background-color: #1c4230;
 }
