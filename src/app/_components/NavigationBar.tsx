@@ -4,6 +4,7 @@ import type React from "react";
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { DropdownArrow } from "~/app/_components/icons/DropDownArrow";
 import Image from "next/image";
+import { LogoDecor } from "~/app/_components/seasonal";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { captureAnalyticsEvent } from "./analytics/posthogEvents";
@@ -139,21 +140,17 @@ export const NavigationBar = () => {
           aria-current="page"
           className="w-nav-brand relative text-[#2c2c2c] font-bold md:hidden"
         >
-          <Image
-            src="/images/Asset-34x.png"
-            width={isScrolled ? 46 : 75}
-            height={isScrolled ? 46 : 75}
-            alt=""
-            className="transition-all duration-300"
-            priority={true}
-          />
-          {/* Christmas wreath round the logo. A plain img, so nothing is preloaded out of season. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/seasonal/wreath.webp"
-            alt=""
-            className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[122%] max-w-none -translate-x-1/2 -translate-y-1/2 christmas:block"
-          />
+          <span data-seasonal="logo" className="relative block">
+            <Image
+              src="/images/Asset-34x.png"
+              width={isScrolled ? 46 : 75}
+              height={isScrolled ? 46 : 75}
+              alt=""
+              className="transition-all duration-300"
+              priority={true}
+            />
+            <LogoDecor />
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -317,21 +314,17 @@ export const NavigationBar = () => {
               aria-current="page"
               className="w-nav-brand relative text-[#2c2c2c] font-bold hidden md:block"
             >
-              <Image
-                src="/images/Asset-34x.png"
-                priority={true}
-                width={isScrolled ? 52 : 90}
-                height={isScrolled ? 52 : 90}
-                alt=""
-                className="transition-all duration-300"
-              />
-              {/* Christmas wreath round the logo. A plain img, so nothing is preloaded out of season. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/seasonal/wreath.webp"
-                alt=""
-                className="pointer-events-none absolute left-1/2 top-1/2 hidden w-[126%] max-w-none -translate-x-1/2 -translate-y-1/2 christmas:block"
-              />
+              <span data-seasonal="logo" className="relative block">
+                <Image
+                  src="/images/Asset-34x.png"
+                  priority={true}
+                  width={isScrolled ? 52 : 90}
+                  height={isScrolled ? 52 : 90}
+                  alt=""
+                  className="transition-all duration-300"
+                />
+                <LogoDecor />
+              </span>
             </Link>
           </div>
 

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { HeroGarland } from "~/app/_components/seasonal/HeroGarland";
+import { HeroDecor, HeroGreeting } from "~/app/_components/seasonal";
 
 export const HeroSection = ({
   kwitaIzinaYear,
@@ -30,11 +30,11 @@ export const HeroSection = ({
         priority={true}
       />
 
-      <HeroGarland />
+      <HeroDecor />
 
       {/* Kwita Izina Event Callout - Bottom Center Button */}
       {kwitaIzinaYear && (
-        <div className="absolute bottom-8 left-0 right-0 z-20 flex animate-bounce-subtle justify-center">
+        <div className="absolute right-0 bottom-8 left-0 z-20 flex animate-bounce-subtle justify-center">
           <button
             onClick={scrollToEvent}
             className="group flex items-center gap-2.5 rounded-full bg-[#7d8f5f] px-8 py-4 text-base text-white shadow-lg transition-all duration-300 hover:bg-[#6b7c50] hover:shadow-xl"
@@ -64,25 +64,17 @@ export const HeroSection = ({
       )}
 
       <div className="relative mx-auto w-full max-w-[calc(100vw-2rem)] px-2 sm:max-w-[calc(100vw-4rem)] sm:px-0">
-        <div className="mx-auto max-w-[720px] rounded-[22px] bg-[rgba(121,98,90,0.78)] px-6 pb-6 pt-3 text-center backdrop-blur-[3px] sm:px-10 sm:pb-8 sm:pt-4">
-          <h1 className="mb-5 text-[2.35rem] font-normal leading-[0.98] text-[#ebf8f7] sm:text-[3.1rem]">
+        <div
+          data-seasonal="hero-card"
+          className="relative mx-auto max-w-[720px] rounded-[22px] bg-[rgba(121,98,90,0.78)] px-6 pt-3 pb-6 text-center backdrop-blur-[3px] sm:px-10 sm:pt-4 sm:pb-8"
+        >
+          <h1 className="mb-5 text-[2.35rem] leading-[0.98] font-normal text-[#ebf8f7] sm:text-[3.1rem]">
             Welcome to Le Bambou Gorilla Lodge
           </h1>
           <p className="mx-auto mb-0 max-w-[34ch] text-base leading-7 text-[#ebf8f7] sm:text-[1.1rem]">
             At the heart of the Volcanoes National Park.
           </p>
-          <div className="mt-3 hidden christmas:block">
-            {/* A plain img, so nothing is preloaded out of season. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/seasonal/sprig.webp"
-              alt=""
-              className="mx-auto h-[63px] w-[180px] sm:h-[77px] sm:w-[220px]"
-            />
-            <p className="-mt-1 mb-0 font-[Merriweather,serif] text-[1.45rem] italic leading-8 text-[#ffe2a6] sm:text-[1.7rem] sm:leading-9">
-              Noheli Nziza from Kinigi
-            </p>
-          </div>
+          <HeroGreeting />
         </div>
       </div>
     </section>

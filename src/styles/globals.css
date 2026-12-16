@@ -12,13 +12,10 @@
 /* Tailwind 3 hover, which also applies on touch screens after a tap. */
 @custom-variant hover (&:hover);
 
-/* Seasonal elements: `hidden christmas:block`. See src/app/_utils/season.ts. */
-@custom-variant christmas (html[data-season="christmas"] &);
-
 @theme {
   --font-sans:
-    Varela Round, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    Varela Round, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   --color-button: #566c6a;
 
@@ -55,16 +52,7 @@
 
   --animate-bounce-slow: bounce 3s infinite;
   --animate-bounce-subtle: bounce-subtle 2.5s infinite;
-  --animate-twinkle: twinkle 2.6s ease-in-out infinite alternate;
 
-  @keyframes twinkle {
-    0% {
-      opacity: 0.25;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
   @keyframes bounce-subtle {
     0%,
     100% {
