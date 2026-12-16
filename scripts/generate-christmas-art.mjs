@@ -30,7 +30,7 @@ const render = async (kind) => {
 
   // Overcast daylight from above and a little to the left, as in the hero
   // photo, with a cool sky and a green bounce from the grove.
-  const sky = new T.DirectionalLight(0xfff6e3, 2.6);
+  const sky = new T.DirectionalLight(0xf2f7ff, 2.1);
   sky.position.set(width / 2 - 90, 190, 210);
   sky.target.position.set(width / 2, -height / 2, 0);
   sky.castShadow = true;
@@ -44,7 +44,7 @@ const render = async (kind) => {
   sky.shadow.mapSize.set(tiles ? 4096 : 2048, 2048);
   sky.shadow.normalBias = 0.22;
   sky.shadow.radius = 3;
-  const fill = new T.HemisphereLight(0xd7efff, 0x7c9377, 0.9);
+  const fill = new T.HemisphereLight(0xd7efff, 0x7c9377, 0.32);
   scene.add(sky, sky.target, fill);
 
   // What the berries and needles reflect: a bright overcast sky above, the
@@ -55,7 +55,19 @@ const render = async (kind) => {
     const lift = dome.attributes.position.getY(index) / 100;
     const tint =
       lift > 0.35
-        ? new T.Color(0xf4f8ff).multiplyScalar(1.5 + lift)
+        ? new T.Color(0xf4f8ff).multiplyScalar(
+            1.5 +
+              lift +
+              9 *
+                Math.exp(
+                  -(
+                    ((lift - 0.68) / 0.2) ** 2 +
+                    ((dome.attributes.position.getX(index) / 100 + 0.45) /
+                      0.32) **
+                      2
+                  ),
+                ),
+          )
         : lift > -0.2
           ? new T.Color(0x6f8f74)
           : new T.Color(0x1c2a20);
@@ -69,9 +81,12 @@ const render = async (kind) => {
       new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }),
     ),
   );
-  const reflections = new T.PMREMGenerator(renderer).fromScene(surroundings, 0.04);
+  const reflections = new T.PMREMGenerator(renderer).fromScene(
+    surroundings,
+    0.04,
+  );
   scene.environment = reflections.texture;
-  scene.environmentIntensity = 0.75;
+  scene.environmentIntensity = 0.42;
 
   // Seeded, so a rerun draws the same picture.
   let seed = { garland: 462, sprig: 77, wreath: 1225 }[kind];
@@ -84,25 +99,25 @@ const render = async (kind) => {
   const matrix = new T.Matrix4();
   const up = new T.Vector3(0, 1, 0);
   const foliage = [];
-  const fruit = [];
+  const berries = [];
   const bulbs = [];
   const lights = [];
 
   // Queues one instance of a unit shape stretched from a point along a vector.
-  const place = (batch, x, y, z, dx, dy, dz, radius, color) => {
+  const place = (batch, x, y, z, dx, dy, dz, radius, color, angle) => {
     const vector = new T.Vector3(dx, -dy, dz);
     matrix.compose(
       new T.Vector3(x + dx / 2, -y - dy / 2, z + dz / 2),
       new T.Quaternion().setFromUnitVectors(up, vector.clone().normalize()),
       new T.Vector3(radius, vector.length(), radius),
     );
-    batch.push([matrix.clone(), new T.Color(color)]);
+    batch.push([matrix.clone(), new T.Color(color), angle, radius]);
   };
 
   // One fir shoot: a twig with needles down both sides, shorter and lighter
   // toward the tip.
   const shoot = (x, y, z, angle, length, depth, scale = 1) => {
-    const shade = between(0.52, 1.17) * (0.9 + z * 0.02);
+    const shade = between(0.52, 1.17) * (0.82 + z * 0.028);
     place(
       foliage,
       x,
@@ -118,13 +133,12 @@ const render = async (kind) => {
     for (let index = 0; index < count; index++) {
       const along = index / count;
       const side = index % 2 ? 1 : -1;
-      const needleAngle =
-        angle + side * between(0.45, 1.4) * (1 - 0.6 * along);
+      const needleAngle = angle + side * between(0.45, 1.4) * (1 - 0.6 * along);
       const needle = between(7, 16) * (1 - 0.35 * along) * scale;
       const color = new T.Color().setHSL(
         between(0.215, 0.36),
         between(0.24, 0.51),
-        between(0.06, 0.21) * shade * (0.65 + along * 0.7),
+        between(0.06, 0.21) * shade * (0.49 + along * 0.85),
       );
       place(
         foliage,
@@ -142,7 +156,7 @@ const render = async (kind) => {
 
   // A loose bunch of berries, each with its dark calyx. The reds are kept
   // deep, as they would be under an overcast sky.
-  const reds = [0x7a0f18, 0x5e0b13, 0x8f1a20, 0x6a0d15];
+  const reds = [0xaa1110, 0x640512, 0xc7230c, 0x990410];
   const cluster = (x, y, z, count, scale = 1) => {
     const turn = between(0, 6);
     for (let index = 0; index < count; index++) {
@@ -151,23 +165,22 @@ const render = async (kind) => {
       const radius = between(2.4, 5.2) * scale;
       const cx = x + distance * cos(angle);
       const cy = y + distance * sin(angle) * 0.9 + index * 0.8 * scale;
-      const cz = z + 5 - index * 1.4;
-      place(
-        fruit,
-        cx + radius * 0.42 * cos(angle),
-        cy + radius * 0.42 * sin(angle) - 0.75,
-        cz + radius * 0.89,
-        0,
-        1.5,
-        0,
-        0.76 * scale,
-        0x3b1812,
-      );
+      const cz = z + 1 - index * 1.4;
       // Its stalk, back to the middle of the bunch.
-      place(foliage, x, y, z - 3, cx - x, cy - y, cz - z + 3, 0.55 * scale, 0x4a3524);
+      place(
+        foliage,
+        x,
+        y,
+        z - 3,
+        cx - x,
+        cy - y,
+        cz - z + 3,
+        0.55 * scale,
+        0x4a3524,
+      );
       // Slightly oblong, and tilted its own way.
       place(
-        fruit,
+        berries,
         cx,
         cy - radius,
         cz,
@@ -176,6 +189,7 @@ const render = async (kind) => {
         between(-0.5, 0.5) * radius,
         radius,
         reds[Math.floor(between(0, reds.length))],
+        angle,
       );
     }
   };
@@ -183,9 +197,10 @@ const render = async (kind) => {
   // Each bulb is a real warm light, so it lights the needles and berries
   // next to it.
   const lamps = [];
-  const bulb = (x, y, z, radius = 2.5) => {
-    const lamp = new T.PointLight(0xffb057, 900, 70, 2);
-    lamp.position.set(x, -y, z + 4);
+  const power = 1250;
+  const bulb = (x, y, z, radius = 2.1) => {
+    const lamp = new T.PointLight(0xffb057, power, 40, 2);
+    lamp.position.set(x, -y, z + 1);
     scene.add(lamp);
     lamps.push(lamp);
     lights.push([x, y]);
@@ -210,37 +225,39 @@ const render = async (kind) => {
       scene.add(mesh);
     };
     for (const side of [-1, 1]) {
-      // A loop: a ball squeezed thin at the knot and flattened front to back.
-      const loop = new T.SphereGeometry(1, 40, 20);
+      // Fold a strip of satin back towards the knot.
+      const loop = new T.PlaneGeometry(1, 1, 64, 24);
       const points = loop.attributes.position;
       for (let index = 0; index < points.count; index++) {
-        const along = (points.getX(index) + 1) / 2;
-        const girth = 0.2 + 0.8 * along ** 0.75;
-        // A crease down the middle of the loop, where the ribbon folds.
-        const crease =
-          1 - 0.5 * Math.exp(-((points.getY(index) * 3.2) ** 2)) * along;
+        const turn = (points.getX(index) + 0.5) * 2 * PI;
+        const along = (1 - cos(turn)) / 2;
+        const across = points.getY(index) * 2;
         points.setXYZ(
           index,
-          (along * 2 - 0.04) * 0.5,
-          points.getY(index) * girth * 0.31,
-          points.getZ(index) * girth * 0.16 * crease,
+          along * (0.97 - 0.045 * across ** 2),
+          across * (0.07 + 0.15 * along) + side * 0.03 * sin(turn),
+          0.105 * sin(turn) +
+            0.036 * cos(across * 5 + side * along) * (1 - along),
         );
       }
       loop.computeVertexNormals();
       loop.scale(size, size, size);
       add(loop, 0, 0, 0, side > 0 ? 0.3 : PI - 0.3);
 
-      const tail = new T.Shape();
-      tail.moveTo(-0.1, 0);
-      tail.lineTo(0.1, 0);
-      tail.lineTo(0.2, -0.86);
-      tail.lineTo(0.02, -0.7);
-      tail.lineTo(-0.16, -0.9);
-      tail.closePath();
-      const ribbon = new T.ExtrudeGeometry(tail, {
-        depth: 0.03,
-        bevelEnabled: false,
-      });
+      // Carry the folds through the notched ends.
+      const ribbon = new T.PlaneGeometry(1, 1, 20, 20);
+      const ends = ribbon.attributes.position;
+      for (let i = 0; i < ends.count; i++) {
+        const across = ends.getX(i) * 2;
+        const fall = 0.5 - ends.getY(i);
+        ends.setXYZ(
+          i,
+          across * (0.1 + 0.08 * fall),
+          -fall * (0.7 + 0.18 * Math.abs(across)),
+          0.047 * sin(4 * across + side * fall) + 0.06 * sin(fall * 5),
+        );
+      }
+      ribbon.computeVertexNormals();
       ribbon.scale(size, size, size);
       add(ribbon, 0, 0.04, -0.06, side * 0.42);
     }
@@ -291,7 +308,7 @@ const render = async (kind) => {
     for (const x of [
       38, 83, 150, 232, 301, 352, 437, 508, 561, 648, 676, 745, 772,
     ]) {
-      bulb(x, hang(x).y + between(-12, 20), 32);
+      bulb(x, hang(x).y + between(-12, 20), 25);
     }
   }
 
@@ -344,7 +361,7 @@ const render = async (kind) => {
       cluster(...at(turn, ring), 24, count, 1.25);
     }
     for (const turn of [0.2, 1.35, 2.5, 3.75, 4.95, 5.95]) {
-      bulb(...at(turn, ring + between(-4, 4)), 32, 3.4);
+      bulb(...at(turn, ring + between(-4, 4)), 19, 2.65);
     }
     bow(centre, centre + ring - 4, 34, 40);
   }
@@ -368,27 +385,66 @@ const render = async (kind) => {
     }
     mesh.castShadow = mesh.receiveShadow = true;
     scene.add(mesh);
+    return mesh;
   };
   draw(
     foliage,
     new T.CylinderGeometry(0.12, 1, 1, 5),
-    new T.MeshStandardMaterial({ roughness: 0.79 }),
+    new T.MeshStandardMaterial({ roughness: 0.61 }),
   );
-  draw(
-    fruit,
-    new T.SphereGeometry(1, 24, 16).scale(1, 0.5, 1),
-    new T.MeshPhysicalMaterial({
-      roughness: 0.5,
-      clearcoat: 1,
-      clearcoatRoughness: 0.1,
-      envMapIntensity: 0.45,
-    }),
+  // Nearby fruit blocks the sky most strongly at the point of contact.
+  const skin = new T.MeshPhysicalMaterial({
+    vertexColors: true,
+    roughness: 0.33,
+    clearcoat: 0.8,
+    clearcoatRoughness: 0.24,
+  });
+  for (const [transform, red, angle] of berries) {
+    const berry = new T.SphereGeometry(1, 48, 32).scale(1, 0.5, 1);
+    const points = berry.attributes.position;
+    const colors = [];
+    const point = new T.Vector3();
+    const center = new T.Vector3();
+    const blossom = new T.Vector3(0.55 * cos(angle), -0.55 * sin(angle), 0.835);
+    for (let i = 0; i < points.count; i++) {
+      // The scar sits in a shallow depression in the skin.
+      point.fromBufferAttribute(points, i);
+      point.y *= 2;
+      const scar = Math.exp(-point.distanceToSquared(blossom) / 0.024);
+      point.y /= 2;
+      point.multiplyScalar(1 - 0.105 * scar);
+      points.setXYZ(i, point.x, point.y, point.z);
+      point.applyMatrix4(transform);
+      let light = (0.9 + 0.5 * points.getY(i)) * (1 - 0.97 * scar);
+      for (const [other, , , radius] of berries) {
+        if (other === transform) continue;
+        center.setFromMatrixPosition(other);
+        const gap = point.distanceTo(center) - radius;
+        light *= 1 - 0.78 * Math.exp(-Math.max(0, gap) / 1.6);
+      }
+      colors.push(red.r * light, red.g * light, red.b * light);
+    }
+    berry.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+    berry.computeVertexNormals();
+    berry.applyMatrix4(transform);
+    const mesh = new T.Mesh(berry, skin);
+    mesh.castShadow = mesh.receiveShadow = true;
+    scene.add(mesh);
+    if (tiles && Math.abs(transform.elements[12]) < 20) {
+      const wrapped = mesh.clone();
+      wrapped.position.x = width;
+      scene.add(wrapped);
+    }
+  }
+  const cores = draw(
+    bulbs,
+    new T.SphereGeometry(1).scale(1, 0.5, 1),
+    new T.MeshBasicMaterial({ color: new T.Color(14, 10, 7) }),
   );
-  draw(bulbs, new T.SphereGeometry(1).scale(1, 0.5, 1), new T.MeshBasicMaterial());
   // On the garland the bulbs twinkle, so the picture itself has them dim and
   // each glow layer adds the rest of one group's light.
   const dim = tiles ? 0.3 : 1;
-  for (const lamp of lamps) lamp.intensity = 900 * dim;
+  for (const lamp of lamps) lamp.intensity = power * dim;
   renderer.render(scene, camera);
 
   const canvas = document.createElement("canvas");
@@ -402,10 +458,17 @@ const render = async (kind) => {
       if (group !== -1 && index % 2 !== group) return;
       for (const centre of tiles ? [x - width, x, x + width] : [x]) {
         const reach = radius * (0.67 + 0.33 * cos(index * 4) ** 2);
-        const gradient = context.createRadialGradient(centre, y, 0, centre, y, reach);
+        const gradient = context.createRadialGradient(
+          centre,
+          y,
+          0,
+          centre,
+          y,
+          reach,
+        );
         gradient.addColorStop(0, "#fffae0");
-        gradient.addColorStop(0.16, "#ffcc6888");
-        gradient.addColorStop(0.44, "#ff962c40");
+        gradient.addColorStop(0.14, "#fff8d9ee");
+        gradient.addColorStop(0.29, "#ffb84566");
         gradient.addColorStop(1, "#ff922000");
         context.fillStyle = gradient;
         context.fillRect(centre - radius, y - radius, 2 * radius, 2 * radius);
@@ -416,11 +479,13 @@ const render = async (kind) => {
   const result = { [kind]: canvas.toDataURL() };
   if (tiles) {
     // The bulbs alternate between two glow layers, which twinkle out of step.
+    // The white cores are already in the base. Only the spill twinkles.
+    cores.visible = false;
     sky.visible = fill.visible = false;
     scene.environmentIntensity = 0;
     for (const group of [0, 1]) {
       lamps.forEach((lamp, index) => {
-        lamp.intensity = index % 2 === group ? 900 * (1 - dim) : 0;
+        lamp.intensity = index % 2 === group ? power * (1 - dim) : 0;
       });
       renderer.render(scene, camera);
       context.clearRect(0, 0, width, height);
@@ -475,7 +540,11 @@ try {
       const soft = name.includes("glow");
       if (soft) image.resize(800);
       await image
-        .webp({ quality: soft ? 60 : 82, alphaQuality: soft ? 70 : 85 })
+        .webp({
+          quality: soft ? 58 : 77,
+          effort: 6,
+          alphaQuality: soft ? 62 : 78,
+        })
         .toFile(`public/images/seasonal/${name}.webp`);
     }
   }
