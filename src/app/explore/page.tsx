@@ -43,8 +43,11 @@ export default async function Home() {
             <div className="learn-more-container-smalller">
               <div className="py-12">
                 <div className="align-text-center">
-                  <a href="https://visitrwandabookings.rdb.rw/rdbportal/web/rdb/home" target="_blank" className="link-block-4 w-inline-block">
-                    <h2 className="learn-more-heading">Learn More</h2>
+                  <a href="https://visitrwandabookings.rdb.rw/rdbportal/web/rdb/home" target="_blank" rel="noopener noreferrer" className="link-block-4 w-inline-block">
+                    <h2 className="learn-more-heading">
+                      Book park permits on Visit Rwanda
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </h2>
                   </a>
                   <div className="small-space"></div>
                 </div>
