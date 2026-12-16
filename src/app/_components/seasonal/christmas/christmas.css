@@ -17,6 +17,34 @@ html[data-season="christmas"] {
   --christmas-cream: #f4ecd8;
   --christmas-gold: #d9b45f;
   --christmas-gold-text: #ecc977;
+
+  /*
+    The hero decorations, as graded by scripts/grade-seasonal-art.mjs. This
+    set is for an ordinary desktop screen; sharper screens and phones get
+    their own below, because the hero photo is softer on them.
+  */
+  --christmas-corner-left: url(/images/seasonal/christmas/corner-left.webp);
+  --christmas-corner-right: url(/images/seasonal/christmas/corner-right.webp);
+  --christmas-lights: url(/images/seasonal/christmas/lights.webp);
+  --christmas-bow: url(/images/seasonal/christmas/bow.webp);
+}
+
+@media (min-resolution: 1.5dppx) {
+  html[data-season="christmas"] {
+    --christmas-corner-left: url(/images/seasonal/christmas/corner-left-2x.webp);
+    --christmas-corner-right: url(/images/seasonal/christmas/corner-right-2x.webp);
+    --christmas-lights: url(/images/seasonal/christmas/lights-2x.webp);
+    --christmas-bow: url(/images/seasonal/christmas/bow-2x.webp);
+  }
+}
+
+@media (max-width: 639px) {
+  html[data-season="christmas"] {
+    --christmas-corner-left: url(/images/seasonal/christmas/corner-left-phone.webp);
+    --christmas-corner-right: url(/images/seasonal/christmas/corner-right-phone.webp);
+    --christmas-lights: url(/images/seasonal/christmas/lights-phone.webp);
+    --christmas-bow: url(/images/seasonal/christmas/bow-phone.webp);
+  }
 }
 
 /* Navigation bar. The phone menu drawer keeps its own colours. */
@@ -98,14 +126,14 @@ html[data-season="christmas"] .christmas-corner {
 html[data-season="christmas"] .christmas-corner-left {
   left: 0;
   aspect-ratio: 750 / 468;
-  background-image: url(/images/seasonal/christmas/corner-left.webp);
+  background-image: var(--christmas-corner-left);
   background-position: left top;
 }
 
 html[data-season="christmas"] .christmas-corner-right {
   right: 0;
   aspect-ratio: 750 / 500;
-  background-image: url(/images/seasonal/christmas/corner-right.webp);
+  background-image: var(--christmas-corner-right);
   background-position: right top;
 }
 
@@ -115,9 +143,7 @@ html[data-season="christmas"] .christmas-lights {
   right: 20%;
   left: 20%;
   aspect-ratio: 1900 / 285;
-  background: url(/images/seasonal/christmas/lights.webp) center / 100% 100%
-    no-repeat;
-  filter: brightness(1.25);
+  background: var(--christmas-lights) center / 100% 100% no-repeat;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -174,8 +200,7 @@ html[data-season="christmas"] .christmas-bow {
   width: 260px;
   aspect-ratio: 780 / 318;
   translate: -50% 56%;
-  background: url(/images/seasonal/christmas/bow.webp) center / contain
-    no-repeat;
+  background: var(--christmas-bow) center / contain no-repeat;
   pointer-events: none;
 }
 
