@@ -28,7 +28,11 @@ Based on [Create T3 App](https://create.t3.gg/)
 
 ## Development
 
+The site runs on Node 26, which no longer ships corepack. Install it once so
+`pnpm` matches the version in `package.json`:
+
 ```bash
+npm install -g corepack && corepack enable
 pnpm install
 pnpm dev
 ```
