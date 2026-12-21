@@ -31,6 +31,9 @@ jobs:
       - name: Types
         run: pnpm exec tsc --noEmit
 
+      - name: Booking form and server agree
+        run: pnpm exec tsx scripts/check-booking-payload.ts
+
       - name: Build
         run: pnpm build
         env:
