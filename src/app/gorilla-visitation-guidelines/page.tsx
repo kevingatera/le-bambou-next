@@ -1,4 +1,3 @@
-import { HydrateClient } from "~/trpc/server";
 import { GorillaVisitationGuidelinesSection } from "../_components/sections/GorillaVisitationGuidelinesSection";
 import { type Metadata } from "next";
 import { sharedMetadata } from "../metadata";
@@ -24,10 +23,8 @@ export const metadata: Metadata = {
 
 export default async function GorillaVisitationGuidelinesPage() {
   return (
-    <HydrateClient>
-      <main>
-        <GorillaVisitationGuidelinesSection />
-      </main>
-    </HydrateClient>
+    <main>
+      <GorillaVisitationGuidelinesSection />
+    </main>
   );
 } 

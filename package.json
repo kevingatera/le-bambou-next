@@ -19,10 +19,6 @@
     "@datadog/browser-rum": "^7.22.0",
     "@next/third-parties": "^16.5.3",
     "@t3-oss/env-nextjs": "^0.13.11",
-    "@tanstack/react-query": "^5.108.9",
-    "@trpc/client": "^11.37.2",
-    "@trpc/react-query": "^11.37.2",
-    "@trpc/server": "^11.37.2",
     "@types/validator": "^13.15.11",
     "drizzle-orm": "^0.45.4",
     "framer-motion": "^15.0.3",
@@ -36,7 +32,6 @@
     "react-masonry-css": "^1.0.16",
     "resend": "^6.50.0",
     "server-only": "^0.0.1",
-    "superjson": "^2.2.7",
     "validator": "^13.15.35",
     "zod": "^4.6.7"
   },
