@@ -1,8 +1,8 @@
 "use client";
 
 import type React from "react";
-import { useState } from "react";
-import { api } from "~/trpc/react";
+import { useState, useTransition } from "react";
+import { sendContactEmail } from "~/server/actions/contact";
 import {
   captureAnalyticsEvent,
   captureAnalyticsException,
@@ -12,41 +12,38 @@ export const ContactForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
 
-  const sendEmailMutation = api.email.sendContactEmail.useMutation({
-    onSuccess: () => {
-      captureAnalyticsEvent("contact_form_submitted", {
-        message_length: message.length,
-      });
-      setSubmitStatus("success");
-      setName("");
-      setEmail("");
-      setMessage("");
-      setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus("idle"), 5000);
-    },
-    onError: (error) => {
-      captureAnalyticsEvent("contact_form_error");
-      captureAnalyticsException(error, { source: "contact_form" });
-      setSubmitStatus("error");
-      setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus("idle"), 5000);
-    },
-  });
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setSubmitStatus("idle");
     captureAnalyticsEvent("contact_form_submit_attempt", {
       message_length: message.length,
     });
 
-    sendEmailMutation.mutate({ name, email, message });
+    startTransition(async () => {
+      const result = await sendContactEmail({ name, email, message });
+      if (result.success) {
+        captureAnalyticsEvent("contact_form_submitted", {
+          message_length: message.length,
+        });
+        setSubmitStatus("success");
+        setName("");
+        setEmail("");
+        setMessage("");
+        setTimeout(() => setSubmitStatus("idle"), 5000);
+      } else {
+        captureAnalyticsEvent("contact_form_error");
+        captureAnalyticsException(new Error(result.error), {
+          source: "contact_form",
+        });
+        setSubmitStatus("error");
+        setTimeout(() => setSubmitStatus("idle"), 5000);
+      }
+    });
   };
 
   return (
@@ -106,10 +103,10 @@ export const ContactForm = () => {
         <div>
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isPending}
             className="px-6 py-3 bg-button text-white rounded-md w-full hover:bg-[#2c2c2c] transition duration-300 disabled:opacity-50"
           >
-            {isSubmitting ? "Sending..." : "Send message"}
+            {isPending ? "Sending..." : "Send message"}
           </button>
         </div>
       </form>
