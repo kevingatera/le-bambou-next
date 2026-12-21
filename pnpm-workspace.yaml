@@ -1,0 +1,11 @@
+overrides:
+  # drizzle-kit still pulls esbuild 0.18, which has a dev-server advisory.
+  "@esbuild-kit/core-utils>esbuild": ^0.25.12
+
+allowBuilds:
+  esbuild: true
+  core-js: false
+
+# Don't link agent skills that dependencies ship into this project.
+skills:
+  dirs: []
