@@ -6,13 +6,14 @@ import React, {
   useRef,
   useState,
   useMemo,
+  useTransition,
 } from "react";
 import { type BookingEmailData } from "~/server/utils/emailUtils";
 import {
   captureAnalyticsEvent,
   captureAnalyticsException,
 } from "~/app/_components/analytics/posthogEvents";
-import { api } from "~/trpc/react";
+import { createBooking } from "~/server/actions/booking";
 import {
   additionalServices,
   MAX_GUESTS_PER_FIELD,
@@ -156,7 +157,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   const [isEastAfricanResident, setIsEastAfricanResident] = useState(false);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [message, setMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
@@ -289,63 +290,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     adjustRoomSelections();
   }, [adjustRoomSelections]);
 
-  const bookRoomMutation = api.booking.create.useMutation({
-    onSuccess: () => {
-      captureAnalyticsEvent("booking_submitted", {
-        nights: numberOfNights,
-        rooms_total: roomSelections.reduce(
-          (total, selection) => total + selection.count,
-          0,
-        ),
-        room_types: roomSelections.map((selection) => selection.type),
-        services_count: selectedServices.length,
-        flexible_dates: isFlexibleDates,
-        east_african_resident: isEastAfricanResident,
-        adults,
-        children: children05 + children616,
-      });
-      setSubmitStatus("success");
-      setIsSubmitting(false);
-      // Clear localStorage when booking is successful
-      localStorage.removeItem("bookingFormData");
-      // Reset form fields
-      setRoomSelections([{ type: "Double", count: 1, boardType: "fullBoard" }]);
-      setCheckIn("");
-      setCheckOut("");
-      setIsFlexibleDates(false);
-      setGuestName("");
-      setGuestEmail("");
-      setAdults(1);
-      setChildren05(0);
-      setChildren616(0);
-      setIsEastAfricanResident(false);
-      setSelectedServices([]);
-      setMessage("");
-      // Auto-close after 10 seconds instead of 5
-      setTimeout(() => {
-        setSubmitStatus("idle");
-        onClose();
-      }, 15000);
-    },
-    onError: (error) => {
-      captureAnalyticsEvent("booking_error", {
-        step: currentStep,
-        nights: numberOfNights,
-        rooms_total: roomSelections.reduce(
-          (total, selection) => total + selection.count,
-          0,
-        ),
-      });
-      captureAnalyticsException(error, { source: "booking_form" });
-      setSubmitStatus("error");
-      setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus("idle"), 10000);
-    },
-  });
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setSubmitStatus("idle");
 
     // Validate dates before submitting – compare only the calendar date, not the current time
@@ -364,7 +310,6 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         ...prev,
         checkIn: "Check-in date cannot be in the past",
       }));
-      setIsSubmitting(false);
       return;
     }
 
@@ -380,11 +325,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         ...prev,
         checkOut: "Check-out date must be at least one day after check-in",
       }));
-      setIsSubmitting(false);
       return;
     }
 
-    // Proceed with mutation if validations pass
+    // Proceed if validations pass
     captureAnalyticsEvent("booking_submit_attempt", {
       nights: numberOfNights,
       rooms_total: roomSelections.reduce(
@@ -399,22 +343,74 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       children: children05 + children616,
     });
 
-    bookRoomMutation.mutate({
-      roomSelections,
-      checkIn,
-      checkOut,
-      isFlexibleDates,
-      guestName,
-      guestEmail,
-      adults,
-      children05,
-      children616,
-      isEastAfricanResident,
-      selectedServices,
-      serviceCounts: Object.fromEntries(
-        selectedServices.map((id) => [id, serviceCounts[id] ?? 1]),
-      ),
-      message,
+    startTransition(async () => {
+      const result = await createBooking({
+        roomSelections,
+        checkIn,
+        checkOut,
+        isFlexibleDates,
+        guestName,
+        guestEmail,
+        adults,
+        children05,
+        children616,
+        isEastAfricanResident,
+        selectedServices,
+        serviceCounts: Object.fromEntries(
+          selectedServices.map((id) => [id, serviceCounts[id] ?? 1]),
+        ),
+        message,
+      });
+      if (result.success) {
+        captureAnalyticsEvent("booking_submitted", {
+          nights: numberOfNights,
+          rooms_total: roomSelections.reduce(
+            (total, selection) => total + selection.count,
+            0,
+          ),
+          room_types: roomSelections.map((selection) => selection.type),
+          services_count: selectedServices.length,
+          flexible_dates: isFlexibleDates,
+          east_african_resident: isEastAfricanResident,
+          adults,
+          children: children05 + children616,
+        });
+        setSubmitStatus("success");
+        // Clear localStorage when booking is successful
+        localStorage.removeItem("bookingFormData");
+        // Reset form fields
+        setRoomSelections([{ type: "Double", count: 1, boardType: "fullBoard" }]);
+        setCheckIn("");
+        setCheckOut("");
+        setIsFlexibleDates(false);
+        setGuestName("");
+        setGuestEmail("");
+        setAdults(1);
+        setChildren05(0);
+        setChildren616(0);
+        setIsEastAfricanResident(false);
+        setSelectedServices([]);
+        setMessage("");
+        // Auto-close after 10 seconds instead of 5
+        setTimeout(() => {
+          setSubmitStatus("idle");
+          onClose();
+        }, 15000);
+      } else {
+        captureAnalyticsEvent("booking_error", {
+          step: currentStep,
+          nights: numberOfNights,
+          rooms_total: roomSelections.reduce(
+            (total, selection) => total + selection.count,
+            0,
+          ),
+        });
+        captureAnalyticsException(new Error(result.error), {
+          source: "booking_form",
+        });
+        setSubmitStatus("error");
+        setTimeout(() => setSubmitStatus("idle"), 10000);
+      }
     });
   };
 
@@ -800,10 +796,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  disabled={isSubmitting}
+                  disabled={isPending}
                   className="px-6 py-2 bg-button text-white rounded-md hover:bg-[#2c2c2c] transition duration-300 disabled:opacity-50"
                 >
-                  {isSubmitting ? "Booking..." : "Confirm Booking"}
+                  {isPending ? "Booking..." : "Confirm Booking"}
                 </button>
               </div>
             </div>
