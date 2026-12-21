@@ -96,17 +96,6 @@ const posthogOptions: Partial<PostHogConfig> = {
     blockSelector: "[data-ph-block], .ph-block",
     recordHeaders: false,
     recordBody: false,
-    maskCapturedNetworkRequestFn: (request) => {
-      if (request.name.includes("/api/trpc")) {
-        return {
-          ...request,
-          requestBody: undefined,
-          responseBody: undefined,
-        };
-      }
-
-      return request;
-    },
   },
   loaded: (posthogInstance) => {
     posthogInstance.startSessionRecording({

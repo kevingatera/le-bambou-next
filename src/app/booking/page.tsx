@@ -1,4 +1,3 @@
-import { HydrateClient } from "~/trpc/server";
 import { type Metadata } from "next";
 import { BookingSection } from "../_components/sections/BookingSection";
 import { sharedMetadata } from "../metadata";
@@ -24,10 +23,8 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <HydrateClient>
-      <main>
-        <BookingSection mode="page" initialRoomType={null} />
-      </main>
-    </HydrateClient>
+    <main>
+      <BookingSection mode="page" initialRoomType={null} />
+    </main>
   );
 }

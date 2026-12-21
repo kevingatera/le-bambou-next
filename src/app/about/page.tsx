@@ -1,4 +1,3 @@
-import { HydrateClient } from "~/trpc/server";
 import { HistoryVisionValuesSection } from "../_components/sections/HistoryVisionValuesSection";
 import { AboutUsBannerSection } from "../_components/sections/AboutUsBannerSection";
 import { type Metadata } from "next";
@@ -34,19 +33,17 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   return (
-    <HydrateClient>
-      <main>
-        <AboutUsBannerSection />
-        <div className="h-[120px] min-h-30 bg-button py-[60px]"></div>
-        <HistoryVisionValuesSection />
+    <main>
+      <AboutUsBannerSection />
+      <div className="h-[120px] min-h-30 bg-button py-[60px]"></div>
+      <HistoryVisionValuesSection />
 
-        <section className="mx-auto max-w-[calc(100vw-2rem)] md:max-w-[calc(100vw-4rem)]">
-          <div className="max-w-4xl mx-auto text-center text-3xl mb-12">
-            Join us on a journey to create cherished moments in Rwanda&apos;s
-            captivating landscapes.
-          </div>
-        </section>
-      </main>
-    </HydrateClient>
+      <section className="mx-auto max-w-[calc(100vw-2rem)] md:max-w-[calc(100vw-4rem)]">
+        <div className="max-w-4xl mx-auto text-center text-3xl mb-12">
+          Join us on a journey to create cherished moments in Rwanda&apos;s
+          captivating landscapes.
+        </div>
+      </section>
+    </main>
   );
 }

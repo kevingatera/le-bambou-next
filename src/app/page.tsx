@@ -1,4 +1,3 @@
-import { HydrateClient } from "~/trpc/server";
 import { HeroSection } from "./_components/sections/HeroSection";
 import { HotelDescriptionSection } from "./_components/sections/HotelDescriptionSection";
 import { BookingCallToActionWithReservationSection } from "./_components/sections/BookingCallToActionWithReservationSection";
@@ -36,15 +35,13 @@ export default async function Home() {
   const kwitaIzina = getActiveKwitaIzina();
 
   return (
-    <HydrateClient>
-      <main className="flex min-h-screen grow flex-col">
-        <HeroSection kwitaIzinaYear={kwitaIzina?.year} />
-        <BookingCallToActionWithReservationSection />
-        <HotelDescriptionSection />
-        {kwitaIzina && <EventAnnouncementSection event={kwitaIzina} />}
-        <DiscoverRoomsSection />
-        <TestimonialSection />
-      </main>
-    </HydrateClient>
+    <main className="flex min-h-screen grow flex-col">
+      <HeroSection kwitaIzinaYear={kwitaIzina?.year} />
+      <BookingCallToActionWithReservationSection />
+      <HotelDescriptionSection />
+      {kwitaIzina && <EventAnnouncementSection event={kwitaIzina} />}
+      <DiscoverRoomsSection />
+      <TestimonialSection />
+    </main>
   );
 }

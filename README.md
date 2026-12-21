@@ -19,7 +19,6 @@ Based on [Create T3 App](https://create.t3.gg/)
 - [Next.js](https://nextjs.org) 14 (App Router)
 - [Tailwind CSS](https://tailwindcss.com) with custom eco-themed palette
 - [Drizzle ORM](https://orm.drizzle.team) for PostgreSQL integration
-- [tRPC](https://trpc.io) for end-to-end type safety
 - [Framer Motion](https://www.framer.com/motion/) for animations
 - [PostHog](https://posthog.com) for product analytics, funnels, session replay, UX signals, and light error tracking
 - [Google Analytics](https://analytics.google.com) for continuity with existing visitor tracking

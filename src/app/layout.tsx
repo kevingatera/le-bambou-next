@@ -4,7 +4,6 @@ import "~/styles/normalize.css";
 
 import { type Metadata } from "next";
 import { Varela_Round } from "next/font/google";
-import { TRPCReactProvider } from "~/trpc/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
 import { FloatingWhatsAppButton } from "~/app/_components/FloatingWhatsAppButton";
@@ -113,27 +112,26 @@ export default function RootLayout({
         }}
       />
       <body className="bg-[#d7dfde]">
-        <TRPCReactProvider>
-          <PostHogAnalyticsProvider>
-            {children}
-            <FloatingWhatsAppButton phoneNumber="+250788307374" />
-            <GoogleAnalytics gaId="G-7PEH6JNLXW" />
-            {cloudflareWebAnalyticsToken ? (
-              <Script
-                id="cloudflare-web-analytics"
-                defer
-                src="https://static.cloudflareinsights.com/beacon.min.js"
-                data-cf-beacon={JSON.stringify({
-                  token: cloudflareWebAnalyticsToken,
-                })}
-              />
-            ) : null}
-          </PostHogAnalyticsProvider>
-          <Script
-            id="adroll-script"
-            strategy="beforeInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `
+        <PostHogAnalyticsProvider>
+          {children}
+          <FloatingWhatsAppButton phoneNumber="+250788307374" />
+          <GoogleAnalytics gaId="G-7PEH6JNLXW" />
+          {cloudflareWebAnalyticsToken ? (
+            <Script
+              id="cloudflare-web-analytics"
+              defer
+              src="https://static.cloudflareinsights.com/beacon.min.js"
+              data-cf-beacon={JSON.stringify({
+                token: cloudflareWebAnalyticsToken,
+              })}
+            />
+          ) : null}
+        </PostHogAnalyticsProvider>
+        <Script
+          id="adroll-script"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
                 adroll_adv_id = "QLW5ACWQPVCZXJAM4NVTBB";
                 adroll_pix_id = "TVBBIUNDJRC6TPLJNGKOJV";
                 adroll_version = "2.0";
@@ -155,9 +153,8 @@ export default function RootLayout({
                 })(window, document);
                 adroll.track("pageView");
               `,
-            }}
-          />
-        </TRPCReactProvider>
+          }}
+        />
       </body>
     </html>
   );

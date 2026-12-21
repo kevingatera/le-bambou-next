@@ -1,6 +1,5 @@
 import { type Metadata } from "next";
 import Image from "next/image";
-import { HydrateClient } from "~/trpc/server";
 import { sharedMetadata } from "../metadata";
 import { familyCottageShowcase } from "../_data/roomShowcase";
 import { getPreparedGalleryImages } from "../_data/galleryPreparedRecords";
@@ -61,108 +60,106 @@ export default function FamilyCottagePage() {
   );
 
   return (
-    <HydrateClient>
-      <main>
-        <section className="relative min-h-[calc(100dvh-7rem)] bg-[#2c2c2c]">
-          <Image
-            src={heroImageSrc}
-            alt={heroImage.alt}
-            fill
-            priority
-            className="object-cover opacity-70"
-            sizes="100vw"
-            unoptimized
-          />
-          <div className="relative mx-auto flex min-h-[calc(100dvh-7rem)] max-w-6xl items-end px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-            <div className="max-w-3xl rounded-lg bg-[rgba(121,98,90,0.9)] px-5 py-6 text-[#ebf8f7] sm:px-8 sm:py-8">
-              <h1 className="text-4xl leading-tight sm:text-5xl sm:leading-none">
-                Family Cottage
-              </h1>
-              <p className="mt-4 text-base leading-7 text-[#ebf8f7] sm:text-lg">
-                A more spacious, private stay for families and small groups, designed for
-                guests who want the comfort of Le Bambou with extra room to spread out.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <PreconfiguredBookingButton
-                  roomType="Family"
-                  className="rounded-md bg-[#ebf8f7] px-5 py-3 text-center text-[#2c2c2c] transition hover:bg-white"
-                >
-                  Book Family Cottage
-                </PreconfiguredBookingButton>
-                <a
-                  href="#family-cottage-gallery-gallery"
-                  className="rounded-md border border-[#ebf8f7] px-5 py-3 text-center text-[#ebf8f7] transition hover:bg-white/10"
-                >
-                  View Gallery
-                </a>
+    <main>
+      <section className="relative min-h-[calc(100dvh-7rem)] bg-[#2c2c2c]">
+        <Image
+          src={heroImageSrc}
+          alt={heroImage.alt}
+          fill
+          priority
+          className="object-cover opacity-70"
+          sizes="100vw"
+          unoptimized
+        />
+        <div className="relative mx-auto flex min-h-[calc(100dvh-7rem)] max-w-6xl items-end px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+          <div className="max-w-3xl rounded-lg bg-[rgba(121,98,90,0.9)] px-5 py-6 text-[#ebf8f7] sm:px-8 sm:py-8">
+            <h1 className="text-4xl leading-tight sm:text-5xl sm:leading-none">
+              Family Cottage
+            </h1>
+            <p className="mt-4 text-base leading-7 text-[#ebf8f7] sm:text-lg">
+              A more spacious, private stay for families and small groups, designed for
+              guests who want the comfort of Le Bambou with extra room to spread out.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <PreconfiguredBookingButton
+                roomType="Family"
+                className="rounded-md bg-[#ebf8f7] px-5 py-3 text-center text-[#2c2c2c] transition hover:bg-white"
+              >
+                Book Family Cottage
+              </PreconfiguredBookingButton>
+              <a
+                href="#family-cottage-gallery-gallery"
+                className="rounded-md border border-[#ebf8f7] px-5 py-3 text-center text-[#ebf8f7] transition hover:bg-white/10"
+              >
+                View Gallery
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="rounded-lg bg-[#b9c5c4] p-5 sm:p-7">
+            <h2 className="text-3xl text-[#2c2c2c]">Why Choose The Cottage</h2>
+            <p className="mt-4 text-base leading-7 text-[#2c2c2c] sm:text-lg">
+              The Family Cottage suits guests who want more privacy and more sleeping
+              space, and a stay that feels less like a standard room and more like a base
+              for a shared trip.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-md bg-[#d7dfde] p-4">
+                <h3 className="font-semibold text-[#2c2c2c]">Best For</h3>
+                <p className="mt-2 text-sm leading-6 text-[#2c2c2c]">
+                  Families, small groups, and longer stays that benefit from extra room.
+                </p>
+              </div>
+              <div className="rounded-md bg-[#d7dfde] p-4">
+                <h3 className="font-semibold text-[#2c2c2c]">Capacity</h3>
+                <p className="mt-2 text-sm leading-6 text-[#2c2c2c]">
+                  Sleeps up to 4 guests with the privacy and flexibility a cottage layout allows.
+                </p>
+              </div>
+              <div className="rounded-md bg-[#d7dfde] p-4">
+                <h3 className="font-semibold text-[#2c2c2c]">Atmosphere</h3>
+                <p className="mt-2 text-sm leading-6 text-[#2c2c2c]">
+                  Quiet, comfortable, and set up for shared downtime between excursions.
+                </p>
+              </div>
+              <div className="rounded-md bg-[#d7dfde] p-4">
+                <h3 className="font-semibold text-[#2c2c2c]">Access</h3>
+                <p className="mt-2 text-sm leading-6 text-[#2c2c2c]">
+                  Full lodge services with the feel of a more independent accommodation.
+                </p>
               </div>
             </div>
           </div>
-        </section>
 
-        <section className="px-4 py-10 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-            <div className="rounded-lg bg-[#b9c5c4] p-5 sm:p-7">
-              <h2 className="text-3xl text-[#2c2c2c]">Why Choose The Cottage</h2>
-              <p className="mt-4 text-base leading-7 text-[#2c2c2c] sm:text-lg">
-                The Family Cottage suits guests who want more privacy and more sleeping
-                space, and a stay that feels less like a standard room and more like a base
-                for a shared trip.
-              </p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-md bg-[#d7dfde] p-4">
-                  <h3 className="font-semibold text-[#2c2c2c]">Best For</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#2c2c2c]">
-                    Families, small groups, and longer stays that benefit from extra room.
-                  </p>
-                </div>
-                <div className="rounded-md bg-[#d7dfde] p-4">
-                  <h3 className="font-semibold text-[#2c2c2c]">Capacity</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#2c2c2c]">
-                    Sleeps up to 4 guests with the privacy and flexibility a cottage layout allows.
-                  </p>
-                </div>
-                <div className="rounded-md bg-[#d7dfde] p-4">
-                  <h3 className="font-semibold text-[#2c2c2c]">Atmosphere</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#2c2c2c]">
-                    Quiet, comfortable, and set up for shared downtime between excursions.
-                  </p>
-                </div>
-                <div className="rounded-md bg-[#d7dfde] p-4">
-                  <h3 className="font-semibold text-[#2c2c2c]">Access</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#2c2c2c]">
-                    Full lodge services with the feel of a more independent accommodation.
-                  </p>
-                </div>
+          <div className="rounded-lg bg-[#d7dfde] p-5 sm:p-7">
+            <h2 className="text-3xl text-[#2c2c2c]">Rates</h2>
+            <div className="mt-6 space-y-3 text-[#2c2c2c]">
+              <div className="flex items-center justify-between border-b border-black/10 pb-3">
+                <span>Full Board</span>
+                <strong>$500</strong>
+              </div>
+              <div className="flex items-center justify-between border-b border-black/10 pb-3">
+                <span>Half Board</span>
+                <strong>$480</strong>
+              </div>
+              <div className="flex items-center justify-between border-b border-black/10 pb-3">
+                <span>Bed & Breakfast</span>
+                <strong>$450</strong>
               </div>
             </div>
-
-            <div className="rounded-lg bg-[#d7dfde] p-5 sm:p-7">
-              <h2 className="text-3xl text-[#2c2c2c]">Rates</h2>
-              <div className="mt-6 space-y-3 text-[#2c2c2c]">
-                <div className="flex items-center justify-between border-b border-black/10 pb-3">
-                  <span>Full Board</span>
-                  <strong>$500</strong>
-                </div>
-                <div className="flex items-center justify-between border-b border-black/10 pb-3">
-                  <span>Half Board</span>
-                  <strong>$480</strong>
-                </div>
-                <div className="flex items-center justify-between border-b border-black/10 pb-3">
-                  <span>Bed & Breakfast</span>
-                  <strong>$450</strong>
-                </div>
-              </div>
-              <p className="mt-6 text-sm leading-6 text-[#2c2c2c]">
-                Rates are per night. To book the cottage online, choose the Family room
-                type.
-              </p>
-            </div>
+            <p className="mt-6 text-sm leading-6 text-[#2c2c2c]">
+              Rates are per night. To book the cottage online, choose the Family room
+              type.
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <GallerySectionClient sections={galleryClientSections} />
-      </main>
-    </HydrateClient>
+      <GallerySectionClient sections={galleryClientSections} />
+    </main>
   );
 }

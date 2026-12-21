@@ -1,4 +1,3 @@
-import { HydrateClient } from "~/trpc/server";
 import { ContactSection } from "../_components/sections/ContactSection";
 import { type Metadata } from "next";
 import { sharedMetadata } from "../metadata";
@@ -32,10 +31,8 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   return (
-    <HydrateClient>
-      <main>
-        <ContactSection />
-      </main>
-    </HydrateClient>
+    <main>
+      <ContactSection />
+    </main>
   );
 }
