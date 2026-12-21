@@ -80,7 +80,7 @@ export const ContactForm = () => {
             onChange={(e) => setEmail(e.target.value)}
             className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-button"
             maxLength={256}
-            placeholder="you@company.com"
+            placeholder="Your email"
             required
           />
         </div>
