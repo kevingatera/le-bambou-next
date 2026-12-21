@@ -41,6 +41,7 @@ jobs:
           pnpm start --port 3000 &
           curl -sf --retry 30 --retry-connrefused --retry-delay 2 -o /dev/null http://localhost:3000
           node scripts/check-page-width.mjs http://localhost:3000
+          node scripts/check-sitemap.mjs http://localhost:3000
         env:
           SKIP_ENV_VALIDATION: 1
 
