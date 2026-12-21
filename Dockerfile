@@ -1,10 +1,11 @@
-FROM node:22-slim AS base
+FROM node:26-slim AS base
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 
-RUN corepack enable
+# Node 25 stopped bundling corepack; it still reads the pnpm version from package.json.
+RUN npm install -g corepack && corepack enable
 
 WORKDIR /app
 
@@ -27,7 +28,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN SKIP_ENV_VALIDATION=1 pnpm build
 
-FROM node:22-slim AS runner
+FROM node:26-slim AS runner
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
