@@ -10,6 +10,7 @@ import {
     lodgeInboxAddress,
     sendLodgeEmail,
 } from "~/server/utils/emailDelivery";
+import { escapeHtml } from "~/server/utils/escapeHtml";
 
 const resolveMx = promisify(dns.resolveMx);
 
@@ -151,13 +152,13 @@ export async function sendBookingConfirmationEmails(
                     </div>
                     <div class="content">
                         <h2>Booking Confirmation</h2>
-                        <p>Dear ${booking.guestName},</p>
+                        <p>Dear ${escapeHtml(booking.guestName)},</p>
                         <p>Thank you for booking with Le Bambou Gorilla Lodge. Here are your booking details:</p>
                         
                         <h3 style="margin: 20px 0 10px; color: #2c2c2c;">Booking Summary</h3>
                         <ul style="list-style: none; padding-left: 0;">
                             <li style="margin-bottom: 8px;"><strong>Booking ID:</strong> ${booking.id}</li>
-                            <li style="margin-bottom: 8px;"><strong>Dates:</strong> ${booking.checkIn} to ${booking.checkOut} (${calculateNumberOfNights(booking.checkIn, booking.checkOut)
+                            <li style="margin-bottom: 8px;"><strong>Dates:</strong> ${escapeHtml(booking.checkIn)} to ${escapeHtml(booking.checkOut)} (${calculateNumberOfNights(booking.checkIn, booking.checkOut)
             } nights)</li>
                             <li style="margin-bottom: 8px;"><strong>Guest Type:</strong> ${booking.isEastAfricanResident
                 ? "East African Resident"
@@ -262,17 +263,17 @@ export async function sendBookingConfirmationEmails(
 
     const adminMailOptions = {
         to: lodgeInboxAddress,
-        subject: `New Booking - ${booking.guestName}`,
-        replyTo: lodgeInboxAddress,
+        subject: `New Booking - ${booking.guestName.replace(/[\r\n]+/g, " ")}`,
+        replyTo: booking.guestEmail,
         html: `
             <h2>New Booking Received</h2>
             <p>A new booking has been made with the following details:</p>
             <ul>
                 <li>Booking ID: ${booking.id}</li>
-                <li>Guest Name: ${booking.guestName}</li>
-                <li>Guest Email: ${booking.guestEmail}</li>
-                <li>Check-in: ${booking.checkIn}</li>
-                <li>Check-out: ${booking.checkOut}</li>
+                <li>Guest Name: ${escapeHtml(booking.guestName)}</li>
+                <li>Guest Email: ${escapeHtml(booking.guestEmail)}</li>
+                <li>Check-in: ${escapeHtml(booking.checkIn)}</li>
+                <li>Check-out: ${escapeHtml(booking.checkOut)}</li>
                 <li>Room(s):</li>
                 <ul>
                     ${booking.roomSelections.map((r) => `
@@ -306,7 +307,7 @@ export async function sendBookingConfirmationEmails(
                 </ul>
                 <li>Services Total: $${servicesTotal}</li>
                 <li>Grand Total: $${grandTotal}</li>
-                <li>Message: ${booking.message ?? "No message provided"}</li>
+                <li>Message: ${escapeHtml(booking.message ?? "No message provided")}</li>
             </ul>
 
             <div style="margin-top: 20px; padding: 15px; background-color: #f5f5f5; border-radius: 5px;">
