@@ -1,7 +1,6 @@
 "use server";
 
 import "server-only";
-import { z } from "zod";
 import dns from "dns";
 import { promisify } from "util";
 import { isEmail } from "validator";
@@ -11,8 +10,7 @@ import {
   type BookingEmailData,
   sendBookingConfirmationEmails,
 } from "~/server/utils/emailUtils";
-import { additionalServices, roomTypes } from "~/types/booking";
-import { addDaysISO, isValidISODate, toISODate } from "~/app/_utils/dates";
+import { bookingSchema } from "~/server/bookingSchema";
 import { captureServerAnalyticsEvent } from "~/server/utils/posthogServer";
 
 const resolveMx = promisify(dns.resolveMx);
@@ -29,41 +27,6 @@ async function isEmailValid(email: string): Promise<boolean> {
   }
 }
 
-const roomTypeEnum = z.enum(roomTypes);
-const boardTypeEnum = z.enum(["fullBoard", "halfBoard", "bedAndBreakfast"]);
-const serviceIdEnum = z.enum(additionalServices.map((s) => s.id) as [string, ...string[]]);
-const isoDate = z.string().refine(isValidISODate, "Use a YYYY-MM-DD date");
-
-// The form sends counts for the chosen services only, so the record is partial:
-// z.record over the service enum would require a count for every service.
-const bookingSchema = z.object({
-  roomSelections: z.array(z.object({
-    type: roomTypeEnum,
-    count: z.number().int().positive(),
-    boardType: boardTypeEnum,
-  })),
-  checkIn: isoDate,
-  checkOut: isoDate,
-  isFlexibleDates: z.boolean(),
-  guestName: z.string(),
-  guestEmail: z.string().email(),
-  adults: z.number().int().positive(),
-  children05: z.number().int().nonnegative(),
-  children616: z.number().int().nonnegative(),
-  isEastAfricanResident: z.boolean(),
-  selectedServices: z.array(serviceIdEnum),
-  serviceCounts: z.partialRecord(serviceIdEnum, z.number().int().min(1).max(100)).optional(),
-  message: z.string(),
-}).superRefine((input, ctx) => {
-  // The guest's "today" can be a day behind the server's in UTC.
-  if (input.checkIn < addDaysISO(toISODate(new Date()), -1)) {
-    ctx.addIssue({ code: "custom", path: ["checkIn"], message: "Check-in is in the past" });
-  }
-  if (input.checkOut <= input.checkIn) {
-    ctx.addIssue({ code: "custom", path: ["checkOut"], message: "Check-out must be after check-in" });
-  }
-});
-
 export async function createBooking(input: unknown) {
   const parsed = bookingSchema.safeParse(input);
   if (!parsed.success) {
@@ -75,17 +38,11 @@ export async function createBooking(input: unknown) {
 
   const data = parsed.data;
 
+  if (!(await isEmailValid(data.guestEmail))) {
+    return { success: false as const, error: "Invalid email address" };
+  }
+
   try {
-    const validEmail = await isEmailValid(data.guestEmail);
-    if (!validEmail) {
-      throw new Error("Invalid email address");
-    }
-
-    const serviceCounts: Record<string, number> = {};
-    for (const [serviceId, count] of Object.entries(data.serviceCounts ?? {})) {
-      if (count !== undefined) serviceCounts[serviceId] = count;
-    }
-
     const booking = await db.insert(bookings).values({
       roomSelections: data.roomSelections,
       checkIn: data.checkIn,
@@ -98,7 +55,7 @@ export async function createBooking(input: unknown) {
       children616: data.children616,
       isEastAfricanResident: data.isEastAfricanResident,
       selectedServices: data.selectedServices,
-      serviceCounts: data.serviceCounts ? serviceCounts : null,
+      serviceCounts: data.serviceCounts ?? null,
       message: data.message,
     }).returning();
 
@@ -138,10 +95,8 @@ export async function createBooking(input: unknown) {
 
     return { success: true as const };
   } catch (error) {
+    // The details (SQL, guest values) stay in the server log, not the browser.
     console.error("Error creating booking", error);
-    return {
-      success: false as const,
-      error: error instanceof Error ? error.message : "Error creating booking",
-    };
+    return { success: false as const, error: "Error creating booking" };
   }
 }

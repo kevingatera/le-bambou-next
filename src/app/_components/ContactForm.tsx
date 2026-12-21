@@ -25,7 +25,14 @@ export const ContactForm = () => {
     });
 
     startTransition(async () => {
-      const result = await sendContactEmail({ name, email, message });
+      // A dropped connection or a stale page after a deploy rejects the call;
+      // show the usual error instead of letting it reach the error page.
+      const result = await sendContactEmail({ name, email, message }).catch(
+        (error: unknown) => ({
+          success: false as const,
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      );
       if (result.success) {
         captureAnalyticsEvent("contact_form_submitted", {
           message_length: message.length,

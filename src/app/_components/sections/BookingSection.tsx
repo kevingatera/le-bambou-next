@@ -14,6 +14,7 @@ import {
   captureAnalyticsException,
 } from "~/app/_components/analytics/posthogEvents";
 import { createBooking } from "~/server/actions/booking";
+import { buildBookingPayload } from "~/app/_utils/bookingPayload";
 import {
   additionalServices,
   MAX_GUESTS_PER_FIELD,
@@ -344,23 +345,28 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     });
 
     startTransition(async () => {
-      const result = await createBooking({
-        roomSelections,
-        checkIn,
-        checkOut,
-        isFlexibleDates,
-        guestName,
-        guestEmail,
-        adults,
-        children05,
-        children616,
-        isEastAfricanResident,
-        selectedServices,
-        serviceCounts: Object.fromEntries(
-          selectedServices.map((id) => [id, serviceCounts[id] ?? 1]),
-        ),
-        message,
-      });
+      // A dropped connection or a stale page after a deploy rejects the call;
+      // show the usual error instead of letting it reach the error page.
+      const result = await createBooking(
+        buildBookingPayload({
+          roomSelections,
+          checkIn,
+          checkOut,
+          isFlexibleDates,
+          guestName,
+          guestEmail,
+          adults,
+          children05,
+          children616,
+          isEastAfricanResident,
+          selectedServices,
+          serviceCounts,
+          message,
+        }),
+      ).catch((error: unknown) => ({
+        success: false as const,
+        error: error instanceof Error ? error.message : String(error),
+      }));
       if (result.success) {
         captureAnalyticsEvent("booking_submitted", {
           nights: numberOfNights,
