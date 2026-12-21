@@ -27,13 +27,21 @@ const states = [
 for (const { label: stateLabel, blockImages, javaScriptEnabled } of states) {
   for (const width of widths) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, javaScriptEnabled });
+    const pending = new Set();
+    page.on("request", (request) => pending.add(request));
+    page.on("requestfinished", (request) => pending.delete(request));
+    page.on("requestfailed", (request) => pending.delete(request));
     if (blockImages) {
       await page.route("**/*", (route) =>
         route.request().resourceType() === "image" ? route.abort() : route.continue(),
       );
     }
     for (const route of routes) {
-      const response = await page.goto(baseUrl + route, { waitUntil: "load" });
+      const response = await page.goto(baseUrl + route, { waitUntil: "load" }).catch((error) => {
+        // Name what the page was still waiting for, so a hang points at its cause.
+        const urls = [...pending].map((request) => request.url()).join(" ");
+        throw new Error(`${route} at ${width}px${stateLabel} never finished loading. Waiting for: ${urls}`, { cause: error });
+      });
       const result = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         textLength: document.body.innerText.length,
