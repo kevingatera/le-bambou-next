@@ -49,7 +49,14 @@ export const bookingRouter = createTRPCRouter({
       children616: z.number().int().nonnegative(),
       isEastAfricanResident: z.boolean(),
       selectedServices: z.array(serviceIdEnum),
-      serviceCounts: z.partialRecord(serviceIdEnum, z.number().int().min(1).max(100)).optional(),
+      serviceCounts: z
+        .partialRecord(serviceIdEnum, z.number().int().min(1).max(100))
+        .transform((counts) =>
+          Object.fromEntries(
+            Object.entries(counts).filter((entry): entry is [string, number] => entry[1] !== undefined),
+          ),
+        )
+        .optional(),
       message: z.string(),
     }).superRefine((input, ctx) => {
       // The guest's "today" can be a day behind the server's in UTC.
