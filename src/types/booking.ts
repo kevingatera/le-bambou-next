@@ -7,6 +7,9 @@ export interface RoomSelection {
   boardType: BoardType;
 }
 
+/** Most adults, or children of one age group, one booking can hold. */
+export const MAX_GUESTS_PER_FIELD = 20;
+
 export interface AdditionalService {
   id: string;
   name: string;
@@ -15,8 +18,7 @@ export interface AdditionalService {
 }
 
 export const additionalServices: AdditionalService[] = [
-  { id: "airportTransfer", name: "Airport Transfer (one-way)", price: 100, allowQuantity: true },
-  { id: "transportFullDay", name: "Full-Day Transport (driver & vehicle)", price: 250, allowQuantity: true },
+  { id: "transportFullDay", name: "Full-Day Transport (English-speaking driver guide, fuel & parking included)", price: 250, allowQuantity: true },
   { id: "boatTour", name: "Twin Lakes Boat Tour", price: 30, allowQuantity: true },
   { id: "bisokeHiking", name: "Bisoke Hiking Permit", price: 75, allowQuantity: true },
   { id: "goldenMonkey", name: "Golden Monkey Permit", price: 100, allowQuantity: true },

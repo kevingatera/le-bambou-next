@@ -8,6 +8,35 @@ import {
   setStoredBookingData,
 } from "~/app/_utils/localStorage";
 import { captureAnalyticsEvent } from "../analytics/posthogEvents";
+import { DatePicker } from "../DatePicker";
+import { addDaysISO, keepBookableDates, todayISO } from "~/app/_utils/dates";
+import { MAX_GUESTS_PER_FIELD } from "~/types/booking";
+
+const fieldClass =
+  "w-full px-3 py-2 border border-gray-300 rounded-md text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent";
+
+const GuestSelect: React.FC<{
+  id: string;
+  value: number;
+  min: number;
+  onChange: (value: number) => void;
+}> = ({ id, value, min, onChange }) => (
+  <div className="relative">
+    <select
+      id={id}
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+      className={`${fieldClass} appearance-none pr-7 text-[#2c2c2c]`}
+    >
+      {Array.from({ length: MAX_GUESTS_PER_FIELD + 1 - min }, (_, i) => i + min).map((n) => (
+        <option key={n} value={n}>{n}</option>
+      ))}
+    </select>
+    <svg aria-hidden="true" className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-button" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+    </svg>
+  </div>
+);
 
 export const BookingCallToActionWithReservationSection = () => {
   const [checkIn, setCheckIn] = useState("");
@@ -24,12 +53,22 @@ export const BookingCallToActionWithReservationSection = () => {
   const [navbarHeight, setNavbarHeight] = useState(0);
   const STICKY_TOP_OFFSET_PX = 16; // extra buffer before sticking to avoid flicker on tiny scrolls
   const [sectionMaxHeight, setSectionMaxHeight] = useState<number>(0);
+  const [openPicker, setOpenPicker] = useState<"checkIn" | "checkOut" | null>(null);
+
+  const chooseCheckIn = (value: string) => {
+    setCheckIn(value);
+    if (!checkOut || checkOut <= value) {
+      setCheckOut("");
+      setOpenPicker("checkOut");
+    }
+  };
 
   useEffect(() => {
     const storedData = getStoredBookingData();
     if (storedData) {
-      setCheckIn(storedData.checkIn || "");
-      setCheckOut(storedData.checkOut || "");
+      const dates = keepBookableDates(storedData.checkIn || "", storedData.checkOut || "");
+      setCheckIn(dates.checkIn);
+      setCheckOut(dates.checkOut);
       setAdults(storedData.adults || 1);
       setChildren05(storedData.children05 || 0);
       setChildren616(storedData.children616 || 0);
@@ -103,6 +142,11 @@ export const BookingCallToActionWithReservationSection = () => {
 
   const handleBookNow = (e: React.FormEvent) => {
     e.preventDefault();
+    // The date fields are buttons, so the browser can't require them.
+    if (!checkIn || !checkOut) {
+      setOpenPicker(checkIn ? "checkOut" : "checkIn");
+      return;
+    }
     captureAnalyticsEvent("booking_bar_submit", {
       has_check_in: Boolean(checkIn),
       has_check_out: Boolean(checkOut),
@@ -180,84 +224,78 @@ export const BookingCallToActionWithReservationSection = () => {
             <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-9 gap-4">
               <div className="col-span-2 md:col-span-2">
                 <label
-                  htmlFor="checkIn"
+                  id="bar-checkIn-label"
+                  htmlFor="bar-checkIn"
                   className="block text-sm text-white font-medium mb-1 mx-1"
                 >
                   Check-in
                 </label>
-                <input
-                  type="date"
-                  id="checkIn"
+<DatePicker
+                  id="bar-checkIn"
+                  labelId="bar-checkIn-label"
+                  title="Check-in"
                   value={checkIn}
-                  onChange={(e) => setCheckIn(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
-                  required
+                  onChange={chooseCheckIn}
+                  min={todayISO()}
+                  rangeStart={checkIn}
+                  rangeEnd={checkOut}
+                  placeholder="Add date"
+                  open={openPicker === "checkIn"}
+                  onOpenChange={(open) => setOpenPicker(open ? "checkIn" : null)}
+                  className="text-sm"
+                  compact
                 />
               </div>
               <div className="col-span-2 md:col-span-2">
                 <label
-                  htmlFor="checkOut"
+                  id="bar-checkOut-label"
+                  htmlFor="bar-checkOut"
                   className="block text-sm text-white font-medium mb-1 mx-1"
                 >
                   Check-out
                 </label>
-                <input
-                  type="date"
-                  id="checkOut"
+<DatePicker
+                  id="bar-checkOut"
+                  labelId="bar-checkOut-label"
+                  title="Check-out"
                   value={checkOut}
-                  onChange={(e) => setCheckOut(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
-                  required
+                  onChange={setCheckOut}
+                  min={addDaysISO(checkIn || todayISO(), 1)}
+                  rangeStart={checkIn}
+                  rangeEnd={checkOut}
+                  placeholder="Add date"
+                  open={openPicker === "checkOut"}
+                  onOpenChange={(open) => setOpenPicker(open ? "checkOut" : null)}
+                  className="text-sm"
+                  compact
                 />
               </div>
               <div className="col-span-1 md:col-span-2 lg:col-span-1">
                 <label
-                  htmlFor="adults"
+                  htmlFor="bar-adults"
                   className="block text-sm text-white font-medium mb-1 mx-1"
                 >
                   Adults
                 </label>
-                <input
-                  type="number"
-                  id="adults"
-                  value={adults}
-                  onChange={(e) => setAdults(parseInt(e.target.value))}
-                  min="1"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
-                  required
-                />
+<GuestSelect id="bar-adults" value={adults} min={1} onChange={setAdults} />
               </div>
               <div className="col-span-1 md:col-span-2 lg:col-span-1">
                 <label
-                  htmlFor="children05"
+                  htmlFor="bar-children05"
                   className="block text-sm text-white font-medium mb-1 mx-1"
                 >
                   Kids 0-5
                 </label>
-                <input
-                  type="number"
-                  id="children05"
-                  value={children05}
-                  onChange={(e) => setChildren05(parseInt(e.target.value))}
-                  min="0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
-                />
+<GuestSelect id="bar-children05" value={children05} min={0} onChange={setChildren05} />
               </div>
               <div className="col-span-1 md:col-span-2 lg:col-span-1">
                 <label
-                  htmlFor="children616"
+                  htmlFor="bar-children616"
                   className="block text-sm text-white font-medium mb-1 mx-1"
                 >
                   Kids 6-16
                 </label>
-                <input
-                  type="number"
-                  id="children616"
-                  value={children616}
-                  onChange={(e) => setChildren616(parseInt(e.target.value))}
-                  min="0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-hidden focus:ring-2 focus:ring-[#2c2c2c] focus:border-transparent"
-                />
+<GuestSelect id="bar-children616" value={children616} min={0} onChange={setChildren616} />
               </div>
               <div className="text-center content-end col-span-4 md:col-span-2 lg:col-span-2">
                 <button

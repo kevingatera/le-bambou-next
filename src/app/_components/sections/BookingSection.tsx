@@ -15,6 +15,7 @@ import {
 import { api } from "~/trpc/react";
 import {
   additionalServices,
+  MAX_GUESTS_PER_FIELD,
   roomCapacities,
   roomPrices,
   type RoomSelection,
@@ -22,6 +23,15 @@ import {
   roomTypes as availableRoomTypesList,
 } from "~/types/booking";
 import type { BoardType } from "~/types/booking";
+import { DatePicker } from "~/app/_components/DatePicker";
+import {
+  addDaysISO,
+  formatDisplayDate,
+  keepBookableDates,
+  nightsBetween,
+  parseISODate,
+  todayISO,
+} from "~/app/_utils/dates";
 
 const steps = [
   "Dates & Guests",
@@ -69,8 +79,8 @@ const FormField: React.FC<FormFieldProps> = (
         value={value}
         onChange={(e) => onChange(e.target.value)}
         min={min}
-        className={`w-full px-3 py-2 border ${error ? "border-red-500" : "border-gray-300"
-          } rounded-md focus:outline-hidden focus:ring-4 focus:ring-[rgba(16,24,40,.05)]`}
+        className={`w-full px-3 py-2 bg-white border ${error ? "border-red-500" : "border-gray-300"
+          } rounded-md focus:outline-hidden focus:border-button focus:ring-2 focus:ring-button/30`}
         required={required}
       />
       {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
@@ -78,15 +88,45 @@ const FormField: React.FC<FormFieldProps> = (
   );
 };
 
-// Helper: parse an ISO date (YYYY-MM-DD) as a local date instead of UTC
-const parseLocalDate = (dateStr: string) => {
-  if (!dateStr) return new Date(NaN);
-  const [yearStr, monthStr, dayStr] = dateStr.split("-") as [string, string, string];
-  const year = parseInt(yearStr, 10);
-  const month = parseInt(monthStr, 10) - 1; // JS months are 0-indexed
-  const day = parseInt(dayStr, 10);
-  return new Date(year, month, day);
-};
+const Stepper: React.FC<{
+  id: string;
+  value: number;
+  min: number;
+  max?: number;
+  onChange: (value: number) => void;
+  label: string;
+}> = ({ id, value, min, max = MAX_GUESTS_PER_FIELD, onChange, label }) => (
+  <div className="flex items-center" role="group" aria-labelledby={`${id}-label`}>
+    <button
+      type="button"
+      onClick={() => onChange(Math.max(min, value - 1))}
+      disabled={value <= min}
+      aria-label={`One fewer: ${label}`}
+      className="flex h-11 w-11 items-center justify-center rounded-l-md border border-gray-300 bg-white text-lg text-[#2c2c2c] transition hover:bg-button/10 disabled:cursor-default disabled:text-gray-300 disabled:hover:bg-white"
+    >
+      −
+    </button>
+    <output
+      id={id}
+      aria-live="polite"
+      className="flex h-11 min-w-12 flex-1 items-center justify-center border-y border-gray-300 bg-white px-3 text-[#2c2c2c]"
+    >
+      {value}
+    </output>
+    <button
+      type="button"
+      onClick={() => onChange(Math.min(max, value + 1))}
+      disabled={value >= max}
+      aria-label={`One more: ${label}`}
+      className="flex h-11 w-11 items-center justify-center rounded-r-md border border-gray-300 bg-white text-lg text-[#2c2c2c] transition hover:bg-button/10 disabled:cursor-default disabled:text-gray-300 disabled:hover:bg-white"
+    >
+      +
+    </button>
+  </div>
+);
+
+const secondaryButtonClass =
+  "px-6 py-2 border border-button text-button rounded-md hover:bg-button/10 transition duration-300";
 
 export const BookingSection: React.FC<BookingSectionProps> = ({
   mode = "modal",
@@ -123,6 +163,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   const [currentStep, setCurrentStep] = useState<Step>("Dates & Guests");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serviceCounts, setServiceCounts] = useState<Record<string, number>>({});
+  // The saved draft is only written back once it has been read, or the empty
+  // first render would overwrite it before it loads.
+  const [draftLoaded, setDraftLoaded] = useState(false);
 
   const totalGuests = adults + children05 + children616;
 
@@ -184,8 +227,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
         parsedData.roomSelections ??
         [{ type: "Double", count: 1, boardType: "fullBoard" }],
       );
-      setCheckIn(parsedData.checkIn ?? "");
-      setCheckOut(parsedData.checkOut ?? "");
+      const savedDates = keepBookableDates(
+        parsedData.checkIn ?? "",
+        parsedData.checkOut ?? "",
+      );
+      setCheckIn(savedDates.checkIn);
+      setCheckOut(savedDates.checkOut);
       setIsFlexibleDates(parsedData.isFlexibleDates ?? false);
       setGuestName(parsedData.guestName ?? "");
       setGuestEmail(parsedData.guestEmail ?? "");
@@ -193,12 +240,19 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       setChildren05(parsedData.children05 ?? 0);
       setChildren616(parsedData.children616 ?? 0);
       setIsEastAfricanResident(parsedData.isEastAfricanResident ?? false);
-      setSelectedServices(parsedData.selectedServices ?? []);
+      // Drop services saved before they were taken off the menu.
+      setSelectedServices(
+        (parsedData.selectedServices ?? []).filter((id) =>
+          additionalServices.some((s) => s.id === id),
+        ),
+      );
       setMessage(parsedData.message ?? "");
     }
+    setDraftLoaded(true);
   }, []);
 
   useEffect(() => {
+    if (!draftLoaded) return;
     // Save form data to localStorage whenever it changes
     const formData = {
       roomSelections,
@@ -216,6 +270,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     };
     localStorage.setItem("bookingFormData", JSON.stringify(formData));
   }, [
+    draftLoaded,
     roomSelections,
     checkIn,
     checkOut,
@@ -297,11 +352,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    const checkInDate = parseLocalDate(checkIn);
-    const checkOutDate = parseLocalDate(checkOut);
-
-    console.log("today", today);
-    console.log("checkInDate", checkInDate);
+    const checkInDate = parseISODate(checkIn);
+    const checkOutDate = parseISODate(checkOut);
 
     if (checkInDate < today) {
       captureAnalyticsEvent("booking_validation_error", {
@@ -359,16 +411,16 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
       children616,
       isEastAfricanResident,
       selectedServices,
+      serviceCounts: Object.fromEntries(
+        selectedServices.map((id) => [id, serviceCounts[id] ?? 1]),
+      ),
       message,
     });
   };
 
   const numberOfNights = useMemo(() => {
     if (!checkIn || !checkOut) return 0;
-    const start = parseLocalDate(checkIn).getTime();
-    const end = parseLocalDate(checkOut).getTime();
-    if (isNaN(start) || isNaN(end) || end <= start) return 0;
-    return Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+    return nightsBetween(checkIn, checkOut);
   }, [checkIn, checkOut]);
 
   // Initialize transport days whenever nights change
@@ -529,8 +581,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
     switch (step) {
       case "Dates & Guests":
-        if (!checkIn) newErrors.checkIn = "Check-in date is required";
-        if (!checkOut) newErrors.checkOut = "Check-out date is required";
+        if (!checkIn) newErrors.checkIn = "Choose a check-in date";
+        else if (checkIn < todayISO()) newErrors.checkIn = "Choose a check-in date from today on";
+        if (!checkOut) newErrors.checkOut = "Choose a check-out date";
+        else if (checkIn && checkOut <= checkIn) newErrors.checkOut = "Choose a check-out date after check-in";
         if (!adults || adults < 1) {
           newErrors.adults = "At least one adult is required";
         }
@@ -617,7 +671,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               <button
                 type="button"
                 onClick={handlePrevious}
-                className="px-6 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition duration-300"
+                className={secondaryButtonClass}
               >
                 Previous
               </button>
@@ -646,7 +700,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               <button
                 type="button"
                 onClick={handlePrevious}
-                className="px-6 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition duration-300"
+                className={secondaryButtonClass}
               >
                 Previous
               </button>
@@ -676,7 +730,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               <button
                 type="button"
                 onClick={handlePrevious}
-                className="px-6 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition duration-300"
+                className={secondaryButtonClass}
               >
                 Previous
               </button>
@@ -719,12 +773,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <span className="text-xl font-bold">Grand Total:</span>
                   <span className="text-xl font-bold text-button">
                     ${(() => {
-                      const nights = Math.max(
-                        1,
-                        Math.ceil(
-                          (new Date(checkOut).getTime() - new Date(checkIn).getTime()) / (1000 * 60 * 60 * 24)
-                        )
-                      );
+                      const nights = Math.max(1, nightsBetween(checkIn, checkOut));
                       const roomTotal = roomSelections.reduce((total, room) => {
                         const pricePerNight = roomPrices[room.type][room.boardType];
                         return total + pricePerNight * room.count * nights;
@@ -744,7 +793,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 <button
                   type="button"
                   onClick={handlePrevious}
-                  className="px-6 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition duration-300"
+                  className={secondaryButtonClass}
                 >
                   Previous
                 </button>
@@ -898,92 +947,105 @@ const DateAndGuestsForm: React.FC<{
   setChildren616,
   errors,
 }) => {
-    const today = new Date().toISOString().split("T")[0];
-    const checkOutMin = checkIn
-      ? new Date(new Date(checkIn).getTime() + 86400000).toISOString().split(
-        "T",
-      )[0]
-      : today;
+    const today = todayISO();
+    const checkOutMin = checkIn ? addDaysISO(checkIn, 1) : addDaysISO(today, 1);
+    const [openPicker, setOpenPicker] = useState<"checkIn" | "checkOut" | null>(null);
+
+    const chooseCheckIn = (value: string) => {
+      setCheckIn(value);
+      // A check-out on or before the new check-in no longer makes sense.
+      if (!checkOut || checkOut <= value) {
+        setCheckOut("");
+        setOpenPicker("checkOut");
+      }
+    };
+
+    const nights = checkIn && checkOut ? nightsBetween(checkIn, checkOut) : 0;
 
     return (
       <div className="space-y-4">
-        {/* Date selection fields */}
-        <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+        <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1">
-            <FormField
-              label="Check-in Date"
+            <label id="checkIn-label" htmlFor="checkIn" className="block mb-1 font-medium">
+              Check-in Date <span className="text-red-500">*</span>
+            </label>
+            <DatePicker
               id="checkIn"
-              type="date"
+              labelId="checkIn-label"
+              title="Check-in"
               value={checkIn}
-              onChange={setCheckIn}
-              required
-              error={errors.checkIn}
+              onChange={chooseCheckIn}
               min={today}
+              rangeStart={checkIn}
+              rangeEnd={checkOut}
+              open={openPicker === "checkIn"}
+              onOpenChange={(open) => setOpenPicker(open ? "checkIn" : null)}
+              invalid={!!errors.checkIn}
             />
+            {errors.checkIn && <p className="mt-1 text-sm text-red-500">{errors.checkIn}</p>}
           </div>
           <div className="flex-1">
-            <FormField
-              label="Check-out Date"
+            <label id="checkOut-label" htmlFor="checkOut" className="block mb-1 font-medium">
+              Check-out Date <span className="text-red-500">*</span>
+            </label>
+            <DatePicker
               id="checkOut"
-              type="date"
+              labelId="checkOut-label"
+              title="Check-out"
               value={checkOut}
               onChange={setCheckOut}
-              required
-              error={errors.checkOut}
               min={checkOutMin}
+              rangeStart={checkIn}
+              rangeEnd={checkOut}
+              open={openPicker === "checkOut"}
+              onOpenChange={(open) => setOpenPicker(open ? "checkOut" : null)}
+              invalid={!!errors.checkOut}
             />
+            {errors.checkOut && <p className="mt-1 text-sm text-red-500">{errors.checkOut}</p>}
           </div>
         </div>
+        {nights > 0 && (
+          <p className="text-sm text-gray-600">
+            {nights} {nights === 1 ? "night" : "nights"}
+          </p>
+        )}
         <div className="flex items-center">
           <input
             type="checkbox"
             id="isFlexibleDates"
             checked={isFlexibleDates}
             onChange={(e) => setIsFlexibleDates(e.target.checked)}
-            className="mr-2"
+            className="mr-2 h-4 w-4 accent-button"
           />
           <label htmlFor="isFlexibleDates">
             I&apos;m flexible with these dates
           </label>
         </div>
 
-        {/* Guest number fields */}
-        <div>
-          <label className="block mb-1 font-medium">Number of Guests</label>
-          <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
-            <div className="flex-1">
-              <FormField
-                label="Adults"
-                id="adults"
-                type="number"
-                value={adults}
-                onChange={(value) => setAdults(parseInt(value))}
-                required
-                error={errors.adults}
-              />
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          <legend className="block mb-1 font-medium">Number of Guests</legend>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <span id="adults-label" className="block mb-1 text-sm text-gray-700">
+                Adults <span className="text-red-500">*</span>
+              </span>
+              <Stepper id="adults" label="adults" value={adults} min={1} onChange={setAdults} />
+              {errors.adults && <p className="mt-1 text-sm text-red-500">{errors.adults}</p>}
             </div>
-            <div className="flex-1">
-              <FormField
-                label="Children 0 - 5 years"
-                id="children05"
-                type="number"
-                value={children05}
-                onChange={(value) => setChildren05(parseInt(value))}
-                error={errors.children05}
-              />
+            <div>
+              <span id="children05-label" className="block mb-1 text-sm text-gray-700">
+                Children 0 - 5 years
+              </span>
+              <Stepper id="children05" label="children 0 to 5" value={children05} min={0} onChange={setChildren05} />
             </div>
-            <div className="flex-1">
-              <FormField
-                label="Children 6 - 16 years"
-                id="children616"
-                type="number"
-                value={children616}
-                onChange={(value) => setChildren616(parseInt(value))}
-                error={errors.children616}
-              />
+            <div>
+              <span id="children616-label" className="block mb-1 text-sm text-gray-700">
+                Children 6 - 16 years
+              </span>
+              <Stepper id="children616" label="children 6 to 16" value={children616} min={0} onChange={setChildren616} />
             </div>
           </div>
-        </div>
+        </fieldset>
       </div>
     );
   };
@@ -1033,7 +1095,7 @@ const GuestDetailsForm: React.FC<{
               id="isEastAfricanResident"
               checked={isEastAfricanResident}
               onChange={(e) => setIsEastAfricanResident(e.target.checked)}
-              className="mr-2"
+              className="mr-2 h-4 w-4 accent-button"
             />
             <label htmlFor="isEastAfricanResident">East African Resident</label>
           </div>
@@ -1071,7 +1133,7 @@ const RoomSelectionForm: React.FC<{
                     setEditingRoomKey(null); // Revert to text display
                   }}
                   onBlur={() => setEditingRoomKey(null)} // Revert if clicked away
-                  className="w-full p-2 border rounded-sm bg-white shadow-xs focus:ring-2 focus:ring-button focus:border-button"
+                  className="w-full p-2 border border-gray-300 rounded-md bg-white focus:outline-hidden focus:ring-2 focus:ring-button/30 focus:border-button"
                   autoFocus
                 >
                   {availableRoomTypes.map(rt => (
@@ -1099,7 +1161,7 @@ const RoomSelectionForm: React.FC<{
                 value={room.boardType}
                 onChange={(e) =>
                   onUpdateBoardType(room.type, e.target.value as BoardType)}
-                className="w-full p-2 border rounded-sm"
+                className="w-full p-2 border border-gray-300 rounded-md bg-white focus:outline-hidden focus:ring-2 focus:ring-button/30 focus:border-button"
               >
                 <option value="fullBoard">
                   Full Board (${roomPrices[room.type].fullBoard})
@@ -1116,18 +1178,18 @@ const RoomSelectionForm: React.FC<{
                   type="button"
                   onClick={() => onRemoveOrDecrement(room.type)}
                   aria-label={`One fewer ${room.type} room`}
-                  className="min-h-11 min-w-11 rounded-l bg-gray-200 px-3 text-lg hover:bg-gray-300"
+                  className="min-h-11 min-w-11 rounded-l-md border border-gray-300 bg-white px-3 text-lg text-[#2c2c2c] hover:bg-button/10"
                 >
                   -
                 </button>
-                <span className="flex min-h-11 min-w-11 items-center justify-center border-t border-b bg-white px-3">
+                <span className="flex min-h-11 min-w-11 items-center justify-center border-y border-gray-300 bg-white px-3">
                   {room.count}
                 </span>
                 <button
                   type="button"
                   onClick={() => onAddOrIncrement(room.type, room.boardType)}
                   aria-label={`One more ${room.type} room`}
-                  className="min-h-11 min-w-11 rounded-r bg-gray-200 px-3 text-lg hover:bg-gray-300"
+                  className="min-h-11 min-w-11 rounded-r-md border border-gray-300 bg-white px-3 text-lg text-[#2c2c2c] hover:bg-button/10"
                 >
                   +
                 </button>
@@ -1151,7 +1213,7 @@ const RoomSelectionForm: React.FC<{
                 key={rt}
                 type="button"
                 onClick={() => onAddOrIncrement(rt, "fullBoard")}
-                className="px-4 py-2 bg-button text-white rounded-md hover:bg-[#2c2c2c] focus:outline-hidden focus:ring-2 focus:ring-blue-300 transition duration-150"
+                className="px-4 py-2 bg-button text-white rounded-md hover:bg-[#2c2c2c] focus:outline-hidden focus:ring-2 focus:ring-button/40 focus:ring-offset-1 transition duration-150"
               >
                 Add {rt} Room
               </button>
@@ -1179,58 +1241,65 @@ const AdditionalServicesForm: React.FC<{
   return (
     <div className="space-y-4">
       <div>
-        <label className="block mb-1 font-medium">Additional Services</label>
-        {additionalServices.map((service) => (
-          <div key={service.id} className="flex items-center justify-between py-1 min-h-8">
-            <div className="flex items-center flex-1 mr-4">
-              <input
-                type="checkbox"
-                id={service.id}
-                checked={selectedServices.includes(service.id)}
-                onChange={() => handleServiceChange(service.id)}
-                className="mr-2 shrink-0"
-              />
-              <label htmlFor={service.id} className="flex items-center space-x-2 select-none">
-                <span>
-                  {service.name} - $
-                  {service.allowQuantity && selectedServices.includes(service.id)
-                    ? `${service.price} ${service.id === "transportFullDay" ? "per day" : "each"} (Total $${service.price * (serviceCounts[service.id] ?? 1)})`
-                    : service.price}
-                </span>
-              </label>
-            </div>
-
-            <div className="shrink-0 w-24 flex justify-end">
-              {service.allowQuantity && (
-                <span
-                  className={`inline-flex items-center transition-opacity duration-200 ${selectedServices.includes(service.id) ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                    }`}
-                  title={`Adjust quantity for ${service.name}`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => updateServiceCount(service.id, (serviceCounts[service.id] ?? 1) - 1)}
-                    className="px-2 py-1 bg-gray-200 rounded-l hover:bg-gray-300 text-sm"
-                    disabled={!selectedServices.includes(service.id)}
-                  >
-                    -
-                  </button>
-                  <span className="px-3 py-1 bg-white border-t border-b text-sm min-w-8 text-center">
-                    {serviceCounts[service.id] ?? 1}
+        <p className="block mb-2 font-medium">Additional Services</p>
+        <div className="divide-y divide-gray-300 border-y border-gray-300">
+          {additionalServices.map((service) => {
+            const isSelected = selectedServices.includes(service.id);
+            const count = serviceCounts[service.id] ?? 1;
+            const unit = service.id === "transportFullDay" ? "per day" : "each";
+            return (
+              <div key={service.id} className="flex items-center justify-between gap-3 py-2.5">
+                <label htmlFor={service.id} className="flex flex-1 items-start gap-3 select-none cursor-pointer">
+                  <input
+                    type="checkbox"
+                    id={service.id}
+                    checked={isSelected}
+                    onChange={() => handleServiceChange(service.id)}
+                    className="mt-1 h-4 w-4 shrink-0 accent-button"
+                  />
+                  <span>
+                    <span className="block text-[#2c2c2c]">{service.name}</span>
+                    <span className="block text-sm text-gray-600">
+                      ${service.price} {unit}
+                      {isSelected && count > 1 ? ` · $${service.price * count} total` : ""}
+                    </span>
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => updateServiceCount(service.id, (serviceCounts[service.id] ?? 1) + 1)}
-                    className="px-2 py-1 bg-gray-200 rounded-r hover:bg-gray-300 text-sm"
-                    disabled={!selectedServices.includes(service.id)}
+                </label>
+
+                {service.allowQuantity && (
+                  <span
+                    className={`inline-flex shrink-0 items-center transition-opacity duration-200 ${isSelected ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+                    aria-hidden={!isSelected}
                   >
-                    +
-                  </button>
-                </span>
-              )}
-            </div>
-          </div>
-        ))}
+                    <button
+                      type="button"
+                      onClick={() => updateServiceCount(service.id, count - 1)}
+                      aria-label={`One fewer: ${service.name}`}
+                      className="flex h-10 w-10 items-center justify-center rounded-l-md border border-gray-300 bg-white text-[#2c2c2c] hover:bg-button/10"
+                      disabled={!isSelected}
+                      tabIndex={isSelected ? 0 : -1}
+                    >
+                      −
+                    </button>
+                    <span className="flex h-10 min-w-10 items-center justify-center border-y border-gray-300 bg-white px-2 text-sm">
+                      {count}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => updateServiceCount(service.id, count + 1)}
+                      aria-label={`One more: ${service.name}`}
+                      className="flex h-10 w-10 items-center justify-center rounded-r-md border border-gray-300 bg-white text-[#2c2c2c] hover:bg-button/10"
+                      disabled={!isSelected}
+                      tabIndex={isSelected ? 0 : -1}
+                    >
+                      +
+                    </button>
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
       <div>
         <label htmlFor="message" className="block mb-1 font-medium">
@@ -1240,7 +1309,7 @@ const AdditionalServicesForm: React.FC<{
           id="message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-hidden focus:ring-4 focus:ring-[rgba(16,24,40,.05)] h-32"
+          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-md focus:outline-hidden focus:border-button focus:ring-2 focus:ring-button/30 h-32"
           placeholder="Any special requests or information you'd like to add to your reservation..."
         >
         </textarea>
@@ -1279,12 +1348,7 @@ const ReviewBooking: React.FC<{
   serviceCounts
 }) => {
     const calculateRoomTotal = () => {
-      const nights = Math.max(
-        1,
-        Math.ceil(
-          (new Date(checkOut).getTime() - new Date(checkIn).getTime()) / (1000 * 60 * 60 * 24),
-        ),
-      );
+      const nights = Math.max(1, nightsBetween(checkIn, checkOut));
       return roomSelections.reduce((total, room) => {
         const pricePerNight = roomPrices[room.type][room.boardType];
         return total + pricePerNight * room.count * nights;
@@ -1300,12 +1364,7 @@ const ReviewBooking: React.FC<{
       }, 0);
     };
 
-    const numberOfDays = Math.max(
-      1,
-      Math.ceil(
-        (new Date(checkOut).getTime() - new Date(checkIn).getTime()) / (1000 * 60 * 60 * 24),
-      ),
-    );
+    const numberOfDays = Math.max(1, nightsBetween(checkIn, checkOut));
 
     return (
       <div className="space-y-3">
@@ -1324,8 +1383,8 @@ const ReviewBooking: React.FC<{
             <div className="bg-gray-50 p-3 rounded-md">
               <h4 className="font-medium text-gray-700 mb-1 text-sm">Stay Details</h4>
               <div className="space-y-0.5 text-xs">
-                <p><span className="font-medium">Check-in:</span> {checkIn}</p>
-                <p><span className="font-medium">Check-out:</span> {checkOut}</p>
+                <p><span className="font-medium">Check-in:</span> {formatDisplayDate(checkIn)}</p>
+                <p><span className="font-medium">Check-out:</span> {formatDisplayDate(checkOut)}</p>
                 <p><span className="font-medium">Nights:</span> {numberOfDays}</p>
                 <p><span className="font-medium">Flexible Dates:</span> {isFlexibleDates ? "Yes" : "No"}</p>
               </div>
@@ -1390,8 +1449,8 @@ const BookingSuccessOverlay: React.FC<{ onDismiss: () => void }> = ({ onDismiss 
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
       <div className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center">
         {/* Success Icon */}
-        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-          <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="w-16 h-16 bg-button/15 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg className="w-8 h-8 text-button" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>

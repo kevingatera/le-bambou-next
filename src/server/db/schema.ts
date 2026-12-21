@@ -75,6 +75,8 @@ export const bookings = createTable(
     children616: integer("children_6_16").notNull(),
     isEastAfricanResident: boolean("is_east_african_resident").notNull(),
     selectedServices: jsonb("selected_services").notNull(),
+    // Days of transport, number of permits and so on, by service id.
+    serviceCounts: jsonb("service_counts").$type<Record<string, number>>(),
     message: text("message"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .default(sql`CURRENT_TIMESTAMP`)

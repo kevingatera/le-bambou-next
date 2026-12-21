@@ -8,7 +8,8 @@ import {
 import dns from "dns";
 import { promisify } from "util";
 import { isEmail } from "validator";
-import { roomTypes } from "~/types/booking";
+import { additionalServices, roomTypes } from "~/types/booking";
+import { addDaysISO, isValidISODate, toISODate } from "~/app/_utils/dates";
 import { captureServerAnalyticsEvent } from "~/server/utils/posthogServer";
 
 const resolveMx = promisify(dns.resolveMx);
@@ -27,6 +28,8 @@ async function isEmailValid(email: string): Promise<boolean> {
 
 const roomTypeEnum = z.enum(roomTypes);
 const boardTypeEnum = z.enum(["fullBoard", "halfBoard", "bedAndBreakfast"]);
+const serviceIdEnum = z.enum(additionalServices.map((s) => s.id) as [string, ...string[]]);
+const isoDate = z.string().refine(isValidISODate, "Use a YYYY-MM-DD date");
 
 export const bookingRouter = createTRPCRouter({
   create: publicProcedure
@@ -36,8 +39,8 @@ export const bookingRouter = createTRPCRouter({
         count: z.number().int().positive(),
         boardType: boardTypeEnum,
       })),
-      checkIn: z.string(),
-      checkOut: z.string(),
+      checkIn: isoDate,
+      checkOut: isoDate,
       isFlexibleDates: z.boolean(),
       guestName: z.string(),
       guestEmail: z.string().email(),
@@ -45,8 +48,17 @@ export const bookingRouter = createTRPCRouter({
       children05: z.number().int().nonnegative(),
       children616: z.number().int().nonnegative(),
       isEastAfricanResident: z.boolean(),
-      selectedServices: z.array(z.string()),
+      selectedServices: z.array(serviceIdEnum),
+      serviceCounts: z.record(serviceIdEnum, z.number().int().min(1).max(100)).optional(),
       message: z.string(),
+    }).superRefine((input, ctx) => {
+      // The guest's "today" can be a day behind the server's in UTC.
+      if (input.checkIn < addDaysISO(toISODate(new Date()), -1)) {
+        ctx.addIssue({ code: "custom", path: ["checkIn"], message: "Check-in is in the past" });
+      }
+      if (input.checkOut <= input.checkIn) {
+        ctx.addIssue({ code: "custom", path: ["checkOut"], message: "Check-out must be after check-in" });
+      }
     }))
     .mutation(async ({ ctx, input }) => {
       try {
@@ -67,6 +79,7 @@ export const bookingRouter = createTRPCRouter({
           children616: input.children616,
           isEastAfricanResident: input.isEastAfricanResident,
           selectedServices: input.selectedServices,
+          serviceCounts: input.serviceCounts ?? null,
           message: input.message,
         }).returning();
 
@@ -100,7 +113,10 @@ export const bookingRouter = createTRPCRouter({
         }
 
         // Send confirmation emails
-        await sendBookingConfirmationEmails(createdBooking as BookingEmailData);
+        await sendBookingConfirmationEmails({
+          ...(createdBooking as BookingEmailData),
+          serviceCounts: createdBooking?.serviceCounts ?? undefined,
+        });
 
         return createdBooking;
       } catch (error) {
