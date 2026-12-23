@@ -106,6 +106,13 @@ export const Footer = () => {
                             >
                                 Gorilla&nbsp;Guidelines
                             </Link>
+                            <Link
+                                href="/trade-partners"
+                                className={`font-bold bg-transparent border-none py-3 mr-6 leading-none text-[#ebf8f7] underline-offset-4 hover:underline ${isActive("/trade-partners") ? "underline" : ""}`}
+                                aria-current={isActive("/trade-partners") ? "page" : undefined}
+                            >
+                                Trade&nbsp;Partners
+                            </Link>
                         </div>
                     </div>
                 </div>
