@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/explore',
     '/hotel-policies',
     '/gorilla-visitation-guidelines',
+    '/trade-partners',
     '/booking',
   ]
 
