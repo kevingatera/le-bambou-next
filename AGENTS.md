@@ -9,8 +9,8 @@ repository is public, so keep secrets, personal details and machine names out of
 - Keep the standalone booking page visually flat and integrated with the site background. No large white card, shadow, rounded outer
   container or excessive bottom padding around the form.
 - Seasonal decorations should read as the season at a glance: a real seasonal palette and one well-made motif, not muted touches.
-- Seasonal art must look like it belongs on a photo-led site. Hand-drawn SVG, flat cut-paper and three.js renders were all judged too
-  cheap or too rendered. Use photographic assets from an image model on transparent backgrounds, iterated against the reference picture
+- Seasonal art must look like it belongs on a photo-led site. No hand-drawn SVG, flat cut-paper or three.js renders, which look cheap or
+  rendered there. Use photographic assets from an image model on transparent backgrounds, iterated against the reference picture
   and shipped as small WebP files.
 - Seasonal themes live in their own folder under `src/app/_components/seasonal/` with one switch in its `index.ts`. Keep crisp masters in
   `scripts/seasonal-art/<theme>/` and run `scripts/grade-seasonal-art.mjs`, which matches the hero photo's haze, hue, softness and grain
@@ -39,7 +39,7 @@ repository is public, so keep secrets, personal details and machine names out of
 - Don't submit real bookings or messages to test. They write to the database and send email to the lodge. Capture the request in the
   browser instead.
 - Don't load-test the live site. Production is one small machine whose image cache is empty after each deploy, and repeated full-site
-  checks right after a deploy have crashed it. Run the width and image checks against a local `docker run` with the limits in `fly.toml`,
+  checks right after a deploy can crash it. Run the width and image checks against a local `docker run` with the limits in `fly.toml`,
   and check live with a single pass.
 
 ## Code
@@ -52,7 +52,7 @@ repository is public, so keep secrets, personal details and machine names out of
 - Do not commit, push, or deploy by default.
 - With approval, commit with an intentional scope and a short imperative subject in the `git log` style, then push and follow the deploy.
 - `main` ships. A push to `main` runs `.github/workflows/fly-deploy.yml`; watch it with `gh run list -w fly-deploy.yml -L 1` and
-  `gh run watch <id> --exit-status`. Vercel is disconnected.
+  `gh run watch <id> --exit-status`. Vercel does not deploy it.
 - After a deploy, check the live behaviour and fix regressions.
 
 ## Keeping this file useful
