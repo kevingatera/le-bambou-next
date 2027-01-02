@@ -24,7 +24,7 @@
     "framer-motion": "^15.0.3",
     "geist": "^1.10.0",
     "next": "16.5.3",
-    "nodemailer": "^10.6.8",
+    "nodemailer": "^11.4.1",
     "postgres": "^4.4.0",
     "posthog-js": "^1.467.13",
     "react": "^19.3.1",
